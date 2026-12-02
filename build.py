@@ -338,6 +338,12 @@ def main(argv):
         print(json.dumps({"acknowledged": ack(argv[2:])}))
     elif cmd == "ack-all":
         print(json.dumps({"acknowledged": ack()}))
+    elif cmd == "check-email":  # log in to the mail server and log out, sending nothing
+        user, password = os.environ.get("SMTP_USER", ""), os.environ.get("SMTP_PASSWORD", "")
+        host, port = os.environ.get("SMTP_HOST") or "smtp.gmail.com", int(os.environ.get("SMTP_PORT") or 465)
+        with smtplib.SMTP_SSL(host, port, timeout=60) as smtp:
+            smtp.login(user, password)
+        print(f"Email login OK. Alerts go to {len(os.environ.get('ALERT_TO', '').split(','))} recipient(s).")
     elif cmd == "since-days":  # used only by the interim Mac task, which reads the feed via a browser
         print(30)
     else:

@@ -3,7 +3,12 @@ name: Check UKMTO feed
 on:
   schedule:
     - cron: "*/15 * * * *"   # GitHub may start scheduled runs a few minutes late
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      check_email:
+        description: "Only test the email login (sends nothing)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -19,7 +24,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Test email login
+        if: ${{ inputs.check_email }}
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+        run: python3 build.py check-email
+
       - name: Fetch feed, rebuild page, send alerts
+        if: ${{ !inputs.check_email }}
         env:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
@@ -27,6 +41,7 @@ jobs:
         run: python3 build.py update
 
       - name: Save changes
+        if: ${{ !inputs.check_email }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
