@@ -61,7 +61,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .month { font: 600 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
   padding: 14px 16px 8px; border-top: 1px solid var(--rule); background: var(--bg); }
 .month:first-child { border-top: 0; }
-.row { display: grid; grid-template-columns: 128px 150px minmax(0, 1fr) 30px; gap: 4px 16px; align-items: start;
+.row { display: grid; grid-template-columns: 120px 140px minmax(0, 1fr) 240px 30px; gap: 4px 16px; align-items: start;
   padding: 12px 16px; border-top: 1px solid var(--rule); cursor: pointer; }
 .month + .row { border-top: 0; }
 .row:hover { background: var(--bg); }
@@ -79,11 +79,14 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .num { font: 400 12px/1.6 var(--font-mono); color: var(--muted); text-align: right; }
 .detail { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 8px; padding: 14px;
   background: var(--bg); border-radius: 6px; font-size: 14px; cursor: auto; }
-.detail .text { display: grid; gap: 8px; align-content: start; min-width: 0; max-width: 70ch; }
+.detail .text { display: grid; gap: 8px; align-content: start; min-width: 0; max-width: 75ch; }
 .detail p { margin: 0; }
-.detail img { display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: 560 / 300;
+.thumb { display: block; min-width: 0; border-radius: 6px; line-height: 0; }
+.thumb img { display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: 560 / 300;
   border: 1px solid var(--rule); border-radius: 6px; background: var(--info-bg); }
-@media (min-width: 900px) { .detail.has-map { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); } }
+.thumb:hover img { border-color: var(--accent); }
+.thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 900px) and (min-width: 641px) { .row { grid-template-columns: 110px 120px minmax(0, 1fr) 180px; } .row .num { display: none; } }
 .detail .coords { font: 400 12px/1.4 var(--font-mono); color: var(--muted); }
 .empty { padding: 32px 16px; color: var(--muted); text-align: center; }
 footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
@@ -92,6 +95,7 @@ footer a { color: var(--accent); }
   .row { grid-template-columns: minmax(0, 1fr) auto; }
   .row .type { grid-row: 1; grid-column: 2; justify-self: end; }
   .row .what { grid-column: 1 / -1; }
+  .row .thumb { grid-column: 1 / -1; margin-top: 6px; }
   .row .num { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) { .row { transition: background-color .12s; } }
@@ -205,15 +209,22 @@ footer a { color: var(--accent); }
         var rd = d(i.reportDate);
         what.appendChild(el('div', 'flag', 'Report text gives incident date as ' + fmtDate(rd) + (i.reportDate.length > 10 ? ', ' + fmtTime(rd) : '')));
       }
-      row.appendChild(when); row.appendChild(type); row.appendChild(what); row.appendChild(el('div', 'num', '#' + i.n));
+      row.appendChild(when); row.appendChild(type); row.appendChild(what);
+      if (i.map) {
+        var src = 'maps/' + encodeURIComponent(i.id) + '.png';
+        var thumb = el('a', 'thumb'); thumb.href = src; thumb.target = '_blank'; thumb.rel = 'noopener';
+        thumb.title = 'Open the map full size';
+        thumb.addEventListener('click', function (e) { e.stopPropagation(); });
+        var img = el('img'); img.src = src; img.loading = 'lazy'; img.width = 560; img.height = 300;
+        img.alt = 'Map of the incident position: ' + (i.where || i.place || '');
+        thumb.appendChild(img); row.appendChild(thumb);
+      } else {
+        row.appendChild(el('div'));
+      }
+      row.appendChild(el('div', 'num', '#' + i.n));
       if (state.open[i.id]) {
-        var det = el('div', 'detail' + (i.map ? ' has-map' : ''));
+        var det = el('div', 'detail');
         det.addEventListener('click', function (e) { e.stopPropagation(); });
-        if (i.map) {
-          var img = el('img'); img.src = 'maps/' + encodeURIComponent(i.id) + '.png'; img.loading = 'lazy';
-          img.width = 560; img.height = 300; img.alt = 'Map of the incident position: ' + (i.where || i.place || '');
-          det.appendChild(img);
-        }
         var txt = el('div', 'text');
         txt.appendChild(el('p', null, i.text || 'No details given.'));
         det.appendChild(txt);

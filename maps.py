@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 LAND_FILE = Path(__file__).resolve().parent / "map" / "land.json"
-STYLE_VERSION = "2"  # bump to redraw every map after a style change
+STYLE_VERSION = "3"  # bump to redraw every map after a style change
 
 W, H = 560, 300   # display size in CSS pixels
 OUT = 2           # saved at 2x for sharp screens
@@ -22,15 +22,16 @@ SEA, LAND, COAST = (214, 228, 236), (247, 247, 244), (150, 170, 184)
 GRID, INK, MUTED = (196, 212, 222), (34, 48, 60), (88, 104, 116)
 RED, WHITE = (190, 30, 30), (255, 255, 255)
 
-PORTS = [  # name, lat, lon
-    ("Bandar Abbas", 27.18, 56.27), ("Khasab", 26.18, 56.25), ("Qeshm", 26.95, 56.27), ("Jask", 25.64, 57.77),
-    ("Limah", 25.94, 56.42), ("Dibba", 25.62, 56.27), ("Khor Fakkan", 25.34, 56.35), ("Fujairah", 25.12, 56.33),
-    ("Ras al Khaimah", 25.79, 55.94), ("Dubai", 25.27, 55.30), ("Abu Dhabi", 24.45, 54.38),
-    ("Sohar", 24.35, 56.71), ("Muscat", 23.59, 58.41), ("Bandar Lengeh", 26.56, 54.88), ("Kish", 26.53, 53.98),
+PORTS = [  # name, lat, lon. Strait of Hormuz entries checked against Wikipedia, Dec 2026 (Qeshm, Limah unverified)
+    ("Bandar Abbas", 27.196, 56.288), ("Khasab", 26.183, 56.250), ("Bukha", 26.143, 56.153),
+    ("Qeshm", 26.95, 56.27), ("Jask", 25.653, 57.782), ("Limah", 25.94, 56.42), ("Dibba", 25.619, 56.273),
+    ("Khor Fakkan", 25.333, 56.350), ("Fujairah", 25.122, 56.334), ("Ras al Khaimah", 25.789, 55.943),
+    ("Dubai", 25.27, 55.30), ("Abu Dhabi", 24.45, 54.38), ("Sohar", 24.342, 56.730), ("Muscat", 23.59, 58.41),
+    ("Bandar Lengeh", 26.559, 54.885), ("Kish", 26.53, 53.98),
     ("Doha", 25.29, 51.53), ("Manama", 26.23, 50.59), ("Ras Tanura", 26.64, 50.16), ("Dammam", 26.43, 50.10),
     ("Bushehr", 28.97, 50.84), ("Kuwait City", 29.37, 47.98), ("Umm Qasr", 30.03, 47.95),
     ("Chabahar", 25.29, 60.64), ("Gwadar", 25.12, 62.32), ("Karachi", 24.86, 67.01), ("Duqm", 19.66, 57.70),
-    ("Salalah", 17.02, 54.09), ("Mukalla", 14.54, 49.12), ("Balhaf", 13.98, 48.18), ("Aden", 12.79, 45.03),
+    ("Salalah", 17.02, 54.09), ("Mukalla", 14.54, 49.12), ("Balhaf", 14.006, 48.179), ("Aden", 12.79, 45.03),
     ("Al Mukha", 13.32, 43.25), ("Hodeidah", 14.80, 42.95), ("Djibouti", 11.59, 43.15), ("Berbera", 10.44, 45.01),
     ("Bosaso", 11.28, 49.18), ("Hadibu", 12.65, 54.02), ("Jeddah", 21.49, 39.19), ("Port Sudan", 19.62, 37.22),
     ("Eyl", 7.98, 49.82), ("Mogadishu", 2.04, 45.34), ("Mumbai", 18.94, 72.84),
