@@ -10,7 +10,8 @@ Usage:
   python3 build.py ack-all           mark every stored Hormuz incident as emailed
 
 Email settings come from environment variables (GitHub repository secrets):
-  SMTP_USER, SMTP_PASSWORD   Gmail address and app password used to send
+  SMTP_USER, SMTP_PASSWORD   Gmail address and app password used to send (a dedicated alerts account)
+  ALERT_FROM_NAME            optional sender name, default "Hormuz Incident Log"
   ALERT_TO                   recipient(s), comma-separated
   SMTP_HOST, SMTP_PORT       optional, default smtp.gmail.com:465
   PAGE_URL                   optional link to the public page (default: GitHub Pages URL)
@@ -25,6 +26,7 @@ import sys
 import urllib.request
 from datetime import datetime, timezone
 from email.message import EmailMessage
+from email.utils import formataddr
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -279,7 +281,8 @@ def send_alerts(alerts):
         for batch in batches:
             subject, body = compose(batch)
             msg = EmailMessage()
-            msg["From"], msg["To"], msg["Subject"] = user, to, subject
+            msg["From"] = formataddr((os.environ.get("ALERT_FROM_NAME") or "Hormuz Incident Log", user))
+            msg["To"], msg["Subject"] = to, subject
             msg.set_content(body)
             smtp.send_message(msg)
             ack([i["id"] for i in batch])  # only after the send succeeded
