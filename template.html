@@ -1,0 +1,242 @@
+<title>Hormuz Incident Log</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap">
+<style>
+/* Layout: a single-column ledger, like a ship's log — summary up top, filters, then one dated row per incident, newest first. */
+:root {
+  --bg: #f3f5f7;
+  --surface: #ffffff;
+  --ink: #14202b;
+  --muted: #5b6b78;
+  --rule: #d6dde3;
+  --accent: #0f4c6e;
+  --attack: #b3261e;
+  --attack-bg: #fbe9e7;
+  --warn: #8a5a00;
+  --warn-bg: #fdf1d8;
+  --info: #3c5568;
+  --info-bg: #e7eef3;
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d151c; --surface: #131e27; --ink: #e4eaef; --muted: #91a1ae; --rule: #243440; --accent: #6fb3d9;
+    --attack: #ff8a80; --attack-bg: #3a1a18; --warn: #f0c060; --warn-bg: #33280f; --info: #a9c0d1; --info-bg: #1c2a35;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d151c; --surface: #131e27; --ink: #e4eaef; --muted: #91a1ae; --rule: #243440; --accent: #6fb3d9;
+  --attack: #ff8a80; --attack-bg: #3a1a18; --warn: #f0c060; --warn-bg: #33280f; --info: #a9c0d1; --info-bg: #1c2a35;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--font-body); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 22px; }
+header { display: grid; gap: 6px; }
+.eyebrow { font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 700 clamp(28px, 5vw, 40px)/1.05 var(--font-display); margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 62ch; }
+.lede a { color: var(--accent); }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 14px 0; border-block: 1px solid var(--rule); }
+.stat { display: grid; gap: 2px; }
+.stat b { font: 600 24px/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--muted); letter-spacing: .02em; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.seg button, .chip { font: 500 13px/1 var(--font-body); color: var(--ink); background: transparent; border: 0; cursor: pointer; }
+.seg button { padding: 9px 14px; }
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 7px 11px; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); }
+.chip[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.chip .n { color: var(--muted); font-variant-numeric: tabular-nums; margin-left: 4px; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.log { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.month { font: 600 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  padding: 14px 16px 8px; border-top: 1px solid var(--rule); background: var(--bg); }
+.month:first-child { border-top: 0; }
+.row { display: grid; grid-template-columns: 128px 150px minmax(0, 1fr) 30px; gap: 4px 16px; align-items: start;
+  padding: 12px 16px; border-top: 1px solid var(--rule); cursor: pointer; }
+.month + .row { border-top: 0; }
+.row:hover { background: var(--bg); }
+.row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.when { font: 500 14px/1.35 var(--font-mono); font-variant-numeric: tabular-nums; }
+.when small { display: block; color: var(--muted); font-size: 12px; }
+.pill { display: inline-block; font: 600 12px/1 var(--font-body); padding: 5px 8px; border-radius: 4px; letter-spacing: .02em; }
+.pill.attack { color: var(--attack); background: var(--attack-bg); }
+.pill.warn { color: var(--warn); background: var(--warn-bg); }
+.pill.info { color: var(--info); background: var(--info-bg); }
+.what { min-width: 0; }
+.what b { font-weight: 600; }
+.what .meta { color: var(--muted); font-size: 13px; }
+.flag { color: var(--warn); font-size: 12px; margin-top: 2px; }
+.num { font: 400 12px/1.6 var(--font-mono); color: var(--muted); text-align: right; }
+.detail { grid-column: 1 / -1; display: grid; gap: 8px; margin-top: 6px; padding: 12px 14px; border-left: 3px solid var(--rule);
+  background: var(--bg); border-radius: 0 6px 6px 0; font-size: 14px; max-width: 80ch; }
+.detail p { margin: 0; }
+.detail .coords { font: 400 12px/1.4 var(--font-mono); color: var(--muted); }
+.empty { padding: 32px 16px; color: var(--muted); text-align: center; }
+footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
+footer a { color: var(--accent); }
+@media (max-width: 640px) {
+  .row { grid-template-columns: minmax(0, 1fr) auto; }
+  .row .type { grid-row: 1; grid-column: 2; justify-self: end; }
+  .row .what { grid-column: 1 / -1; }
+  .row .num { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) { .row { transition: background-color .12s; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">UKMTO incident tracker</div>
+    <h1>Hormuz Incident Log</h1>
+    <p class="lede">Every maritime security incident UKMTO has reported in the Strait of Hormuz, newest first. Collected from the <a href="https://www.ukmto.org/recent-incidents" target="_blank" rel="noopener">UKMTO recent incidents feed</a>, which only keeps the latest ~80 reports, so this log keeps the ones that drop off.</p>
+  </header>
+
+  <section class="stats" id="stats" aria-label="Summary"></section>
+
+  <section class="controls" aria-label="Filters">
+    <div class="seg" role="group" aria-label="Area">
+      <button type="button" id="area-hormuz" data-area="hormuz" aria-pressed="true">Strait of Hormuz</button>
+      <button type="button" id="area-all" data-area="all" aria-pressed="false">All UKMTO regions</button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Incident type"></div>
+  </section>
+
+  <section class="log" id="log" aria-live="polite"></section>
+
+  <footer>
+    <div id="fresh"></div>
+    <div>Dates and times are UTC, as given by UKMTO. "What happened" is a short label taken from the wording of each UKMTO report. Click a row for the full report.</div>
+    <div><a href="incidents.csv">Download all incidents as CSV</a></div>
+  </footer>
+</div>
+
+<script type="application/json" id="data">/*__DATA__*/null</script>
+<script>
+(function () {
+  var raw = null;
+  try { raw = JSON.parse(document.getElementById('data').textContent); } catch (e) {}
+  var all = (raw && raw.incidents) || [];
+  all.sort(function (a, b) { return (b.date || '').localeCompare(a.date || '') || (b.n || 0) - (a.n || 0); });
+
+  var state = { area: location.hash === '#all' ? 'all' : 'hormuz', type: null, open: {} };
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var MONTHS_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function d(iso) { return iso ? new Date(iso) : null; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtDate(t) { return t.getUTCDate() + ' ' + MONTHS[t.getUTCMonth()] + ' ' + t.getUTCFullYear(); }
+  function fmtTime(t) { return pad(t.getUTCHours()) + pad(t.getUTCMinutes()) + ' UTC'; }
+  function fmtStamp(iso) { var t = d(iso); return t ? fmtDate(t) + ', ' + pad(t.getUTCHours()) + ':' + pad(t.getUTCMinutes()) + ' UTC' : 'unknown'; }
+  function pillClass(type) { type = (type || '').toLowerCase(); return /attack|hijack|boarding/.test(type) ? 'attack' : /suspicious/.test(type) ? 'warn' : 'info'; }
+  function dms(v, pos, neg, w) {
+    var a = Math.abs(v), deg = Math.floor(a), min = Math.round((a - deg) * 60);
+    if (min === 60) { deg += 1; min = 0; }
+    var s = String(deg); while (s.length < w) s = '0' + s;
+    return s + '°' + pad(min) + '′' + (v >= 0 ? pos : neg);
+  }
+
+  function inArea(i) { return state.area === 'all' || i.hormuz; }
+  function visible() { return all.filter(function (i) { return inArea(i) && (!state.type || i.type === state.type); }); }
+
+  function renderStats() {
+    var area = all.filter(inArea);
+    var box = document.getElementById('stats'); box.textContent = '';
+    var attacks = area.filter(function (i) { return i.type === 'Attack'; }).length;
+    var first = area.length ? d(area[area.length - 1].date) : null;
+    var now = Date.now();
+    var week = area.filter(function (i) { return now - Date.parse(i.date) <= 7 * 864e5; }).length;
+    [[area.length, state.area === 'all' ? 'incidents, all regions' : 'incidents in the Strait'],
+     [attacks, 'classed as attacks'],
+     [week, 'in the last 7 days'],
+     [first ? fmtDate(first) : '—', 'earliest on record']].forEach(function (s) {
+      var c = el('div', 'stat'); c.appendChild(el('b', null, String(s[0]))); c.appendChild(el('span', null, s[1])); box.appendChild(c);
+    });
+  }
+
+  function renderChips() {
+    var counts = {};
+    all.filter(inArea).forEach(function (i) { counts[i.type] = (counts[i.type] || 0) + 1; });
+    if (state.type && !counts[state.type]) state.type = null;
+    var box = document.getElementById('chips'); box.textContent = '';
+    var types = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    [null].concat(types).forEach(function (t) {
+      var b = el('button', 'chip', t || 'All types'); b.type = 'button';
+      b.id = 'type-' + (t || 'all').toLowerCase().replace(/\W+/g, '-');
+      b.setAttribute('aria-pressed', String(state.type === t));
+      if (t) b.appendChild(el('span', 'n', String(counts[t])));
+      b.addEventListener('click', function () { state.type = t; render(); });
+      box.appendChild(b);
+    });
+  }
+
+  function renderLog() {
+    var box = document.getElementById('log'); box.textContent = '';
+    var rows = visible();
+    if (!rows.length) { box.appendChild(el('div', 'empty', all.length ? 'No incidents match these filters.' : 'No incidents have been collected yet.')); return; }
+    var lastMonth = '';
+    rows.forEach(function (i) {
+      var t = d(i.date);
+      var m = t ? MONTHS_LONG[t.getUTCMonth()] + ' ' + t.getUTCFullYear() : 'Undated';
+      if (m !== lastMonth) { box.appendChild(el('div', 'month', m)); lastMonth = m; }
+      var row = el('div', 'row'); row.tabIndex = 0; row.setAttribute('role', 'button');
+      row.setAttribute('aria-expanded', String(!!state.open[i.id]));
+      var when = el('div', 'when', t ? fmtDate(t) : '—'); if (t) when.appendChild(el('small', null, fmtTime(t)));
+      var type = el('div', 'type'); type.appendChild(el('span', 'pill ' + pillClass(i.type), i.type || 'Unknown'));
+      var what = el('div', 'what');
+      var line = el('div'); line.appendChild(el('b', null, i.method || i.type || 'Incident'));
+      if (i.vessel && !/^other$/i.test(i.vessel)) line.appendChild(document.createTextNode(' · ' + i.vessel));
+      what.appendChild(line);
+      what.appendChild(el('div', 'meta', i.where || i.place || ''));
+      if (i.reportDate) {
+        var rd = d(i.reportDate);
+        what.appendChild(el('div', 'flag', 'Report text gives incident date as ' + fmtDate(rd) + (i.reportDate.length > 10 ? ', ' + fmtTime(rd) : '')));
+      }
+      row.appendChild(when); row.appendChild(type); row.appendChild(what); row.appendChild(el('div', 'num', '#' + i.n));
+      if (state.open[i.id]) {
+        var det = el('div', 'detail');
+        det.appendChild(el('p', null, i.text || 'No details given.'));
+        var c = 'UKMTO #' + i.n + ' · ' + (i.place || '');
+        if (typeof i.lat === 'number' && typeof i.lon === 'number') c += ' · ' + dms(i.lat, 'N', 'S', 2) + ' ' + dms(i.lon, 'E', 'W', 3);
+        if (i.created) c += ' · reported ' + fmtStamp(i.created);
+        det.appendChild(el('p', 'coords', c));
+        row.appendChild(det);
+      }
+      function toggle() { state.open[i.id] = !state.open[i.id]; renderLog(); var r = document.querySelector('[data-id="' + i.id + '"]'); if (r) r.focus(); }
+      row.dataset.id = i.id;
+      row.addEventListener('click', function (e) { if (!window.getSelection || !String(window.getSelection())) toggle(); });
+      row.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+      box.appendChild(row);
+    });
+  }
+
+  function render() {
+    ['hormuz', 'all'].forEach(function (a) { document.getElementById('area-' + a).setAttribute('aria-pressed', String(state.area === a)); });
+    renderStats(); renderChips(); renderLog();
+  }
+
+  document.querySelectorAll('[data-area]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.area = b.dataset.area;
+      try { history.replaceState(null, '', state.area === 'all' ? '#all' : location.pathname + location.search); } catch (e) {}
+      render();
+    });
+  });
+  window.addEventListener('hashchange', function () { state.area = location.hash === '#all' ? 'all' : 'hormuz'; render(); });
+
+  var fresh = document.getElementById('fresh');
+  fresh.textContent = raw && raw.lastChange
+    ? 'Last new or updated UKMTO report picked up ' + fmtStamp(raw.lastChange) + '. The feed is checked about every 15 minutes.'
+    : 'The UKMTO feed is checked about every 15 minutes.';
+  render();
+})();
+</script>

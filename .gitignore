@@ -1,0 +1,5 @@
+data/fetched.json
+*.tmp
+__pycache__/
+.DS_Store
+fetch.js
