@@ -9,6 +9,10 @@ on:
         description: "Only test the email login (sends nothing)"
         type: boolean
         default: false
+      send_test:
+        description: "Only send a test alert to the TEST_TO address"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -32,8 +36,16 @@ jobs:
           ALERT_TO: ${{ secrets.ALERT_TO }}
         run: python3 build.py check-email
 
+      - name: Send test alert
+        if: ${{ inputs.send_test }}
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          TEST_TO: ${{ secrets.TEST_TO }}
+        run: python3 build.py send-test
+
       - name: Fetch feed, rebuild page, send alerts
-        if: ${{ !inputs.check_email }}
+        if: ${{ !inputs.check_email && !inputs.send_test }}
         env:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
@@ -41,7 +53,7 @@ jobs:
         run: python3 build.py update
 
       - name: Save changes
-        if: ${{ !inputs.check_email }}
+        if: ${{ !inputs.check_email && !inputs.send_test }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

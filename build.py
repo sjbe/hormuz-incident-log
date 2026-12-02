@@ -344,6 +344,22 @@ def main(argv):
         with smtplib.SMTP_SSL(host, port, timeout=60) as smtp:
             smtp.login(user, password)
         print(f"Email login OK. Alerts go to {len(os.environ.get('ALERT_TO', '').split(','))} recipient(s).")
+    elif cmd == "send-test":  # one sample alert to TEST_TO only, using the latest Hormuz incident
+        user, password, to = (os.environ.get(k, "").strip() for k in ("SMTP_USER", "SMTP_PASSWORD", "TEST_TO"))
+        if not (user and password and to):
+            raise SystemExit("send-test needs SMTP_USER, SMTP_PASSWORD and TEST_TO")
+        latest = max((enrich(i) for i in load(INCIDENTS, []) if is_hormuz(i)), key=lambda i: i["date"] or "")
+        subject, body = compose([latest])
+        msg = EmailMessage()
+        msg["From"] = formataddr((os.environ.get("ALERT_FROM_NAME") or "Hormuz Incident Log", user))
+        msg["To"], msg["Subject"] = to, "[TEST] " + subject
+        msg.set_content("This is a test of the Hormuz alert email. The incident below is the most recent one "
+                        "already on record, not a new report.\n\n" + body)
+        host, port = os.environ.get("SMTP_HOST") or "smtp.gmail.com", int(os.environ.get("SMTP_PORT") or 465)
+        with smtplib.SMTP_SSL(host, port, timeout=60) as smtp:
+            smtp.login(user, password)
+            smtp.send_message(msg)
+        print(f"Test email sent (UKMTO #{latest['n']}).")
     elif cmd == "since-days":  # used only by the interim Mac task, which reads the feed via a browser
         print(30)
     else:
