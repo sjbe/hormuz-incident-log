@@ -18,6 +18,7 @@ Email settings come from environment variables (GitHub repository secrets):
 Without SMTP_USER/SMTP_PASSWORD/ALERT_TO, alerts stay pending and are sent on a later run.
 """
 import csv
+import html
 import json
 import os
 import re
@@ -26,8 +27,10 @@ import sys
 import urllib.request
 from datetime import datetime, timezone
 from email.message import EmailMessage
-from email.utils import formataddr
+from email.utils import formataddr, make_msgid
 from pathlib import Path
+
+import maps
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -36,6 +39,7 @@ STATE = DATA / "state.json"
 SITE = ROOT / "docs"
 PAGE = SITE / "index.html"
 CSV_OUT = SITE / "incidents.csv"
+MAPS = SITE / "maps"
 TEMPLATE = ROOT / "template.html"
 
 API = "https://sccd.royalnavy.mod.uk/api/ukmto/all"
@@ -183,6 +187,8 @@ def merge(fetched):
         else:
             diff = {k: v for k, v in item.items() if old.get(k) != v}
             if diff:
+                if "lat" in diff or "lon" in diff:
+                    (MAPS / f"{item['id']}.png").unlink(missing_ok=True)
                 old.update(diff)
                 old["lastUpdated"] = fetched.get("fetchedAt")
                 updated.append(item["id"])
@@ -193,7 +199,32 @@ def merge(fetched):
         save(STATE, state)
     if changed or not PAGE.exists():
         build()
+    else:
+        ensure_maps(list(store.values()))
     return {"new": new, "updated": updated, "changed": changed, "pending_alerts": pending()}
+
+
+def map_png(i):
+    """The incident's map image (drawn on first use and saved for the page), or None without a position."""
+    if i.get("lat") is None or i.get("lon") is None:
+        return None
+    path = MAPS / f"{i['id']}.png"
+    if not path.exists():
+        MAPS.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(maps.render(i["lat"], i["lon"]))
+    return path.read_bytes()
+
+
+def ensure_maps(store):
+    """Draw any missing maps; redraw all of them when the map style version changes."""
+    MAPS.mkdir(parents=True, exist_ok=True)
+    ver = MAPS / "VERSION"
+    if not ver.exists() or ver.read_text().strip() != maps.STYLE_VERSION:
+        for f in MAPS.glob("*.png"):
+            f.unlink()
+        ver.write_text(maps.STYLE_VERSION + "\n")
+    for i in store:
+        map_png(i)
 
 
 def pending():
@@ -266,6 +297,116 @@ def compose(batch):
     return subject, body
 
 
+VESSEL_NAMES = {"cargo": "Cargo ship", "merchant": "Merchant vessel", "other": "Vessel", "": "Vessel"}
+HEADLINES = {
+    "Struck by projectile": "{V} struck by projectile", "Struck": "{V} struck",
+    "Explosion nearby": "Explosion near {v}", "Vessel on fire": "{V} on fire",
+    "Hailed and ordered to divert": "{V} hailed and ordered to divert", "Attack, method not stated": "{V} attacked",
+    "Hijacked": "{V} hijacked", "Boarded": "{V} boarded", "Attempted boarding": "Attempted boarding of {v}",
+    "Mine": "Mine incident involving {v}", "Missile": "Missile attack on {v}", "Drone": "Drone attack on {v}",
+    "Fired upon": "{V} fired upon", "Approached by craft": "{V} approached by craft",
+    "Encounter with military forces": "{V} in encounter with military forces",
+    "Navigation interference": "Navigation interference reported",
+}
+
+
+def headline(i):
+    v = VESSEL_NAMES.get((i.get("vessel") or "").strip().lower(), (i.get("vessel") or "Vessel").strip().capitalize())
+    pattern = HEADLINES.get(i.get("method") or "", "Incident involving {v}")
+    lower = v.lower() if v != v.upper() else v
+    return pattern.format(V=v, v=("a " + lower) if not lower.startswith(("a ", "an ")) else lower)
+
+
+def position(i):
+    if i.get("lat") is None or i.get("lon") is None:
+        return ""
+    return f"{maps.dm(i['lat'], 'N', 'S', 2)} {maps.dm(i['lon'], 'E', 'W', 3)}"
+
+
+def pill_colors(t):
+    t = (t or "").lower()
+    if re.search(r"attack|hijack|boarding", t):
+        return "#b3261e", "#fbe9e7"
+    if "suspicious" in t:
+        return "#8a5a00", "#fdf1d8"
+    return "#3c5568", "#e7eef3"
+
+
+def incident_html(i, cid):
+    e = html.escape
+    fg, bg = pill_colors(i["type"])
+    rows = [("Location", i["where"] if i["where"] and i["where"] != i["place"] else ""), ("Position", position(i)),
+            ("Vessel", i["vessel"] or "not stated"), ("Posted by UKMTO", fmt_dt(i["created"]))]
+    if i.get("reportDate"):
+        rows.append(("Note", f"The report text gives the incident date as {fmt_dt(i['reportDate'])}."))
+    facts = "".join(
+        f'<tr><td style="padding:6px 12px 6px 0;color:#5b6b78;font-size:13px;white-space:nowrap;vertical-align:top">{e(k)}</td>'
+        f'<td style="padding:6px 0;font-size:14px;color:#14202b">{e(v)}</td></tr>' for k, v in rows if v)
+    img = (f'<tr><td style="padding:4px 24px 8px"><img src="cid:{cid}" width="552" alt="Map of the incident position, '
+           f'{e(i["where"] or "")}" style="display:block;width:100%;max-width:552px;height:auto;border:1px solid #d6dde3;'
+           f'border-radius:6px"></td></tr>') if cid else ""
+    return f"""
+<tr><td style="padding:24px 24px 10px">
+  <span style="display:inline-block;font-size:12px;font-weight:bold;letter-spacing:.04em;text-transform:uppercase;color:{fg};background:{bg};padding:4px 8px;border-radius:4px">{e(i['type'] or 'Incident')}</span>
+  <span style="font-size:12px;color:#5b6b78;padding-left:6px">UKMTO #{e(str(i['n']))}</span>
+  <h1 style="margin:12px 0 4px;font-size:24px;line-height:1.2;color:#14202b;font-weight:bold">{e(headline(i))}</h1>
+  <div style="font-size:15px;color:#5b6b78">{e(fmt_dt(i['date']))} &middot; {e(i['place'] or '')}</div>
+</td></tr>
+{img}
+<tr><td style="padding:6px 24px 4px"><table role="presentation" cellpadding="0" cellspacing="0" border="0">{facts}</table></td></tr>
+<tr><td style="padding:12px 24px 20px">
+  <div style="font-size:12px;color:#5b6b78;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">UKMTO report</div>
+  <div style="font-size:14px;line-height:1.55;color:#14202b;background:#f3f5f7;border-left:3px solid #c9d3db;padding:12px 14px;border-radius:0 6px 6px 0">{e(i['text'] or 'No details given.')}</div>
+</td></tr>"""
+
+
+def compose_html(batch, cids, intro):
+    e = html.escape
+    blocks = '<tr><td style="padding:0 24px"><div style="border-top:1px solid #d6dde3"></div></td></tr>'.join(
+        incident_html(i, cids.get(i["id"])) for i in batch)
+    return f"""<!doctype html><html><body style="margin:0;padding:0;background:#eef2f5">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eef2f5"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:8px;overflow:hidden;font-family:Helvetica,Arial,sans-serif">
+<tr><td style="background:#14202b;padding:14px 24px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ffffff">UKMTO alert &middot; Strait of Hormuz</td></tr>
+{f'<tr><td style="padding:18px 24px 0;font-size:14px;color:#14202b;background:#fdf1d8">{e(intro)}<div style="height:14px"></div></td></tr>' if intro else ''}
+{blocks}
+<tr><td style="padding:4px 24px 26px">
+  <a href="{e(page_url())}" style="display:inline-block;background:#0f4c6e;color:#ffffff;text-decoration:none;font-size:14px;font-weight:bold;padding:10px 16px;border-radius:6px">Open the incident log</a>
+  <a href="{SOURCE}" style="display:inline-block;color:#0f4c6e;font-size:14px;padding:10px 12px">UKMTO source</a>
+</td></tr>
+<tr><td style="padding:14px 24px;background:#f3f5f7;font-size:12px;line-height:1.5;color:#5b6b78">Sent automatically by the Hormuz Incident Log when UKMTO lists a new incident in the Strait of Hormuz. Times are UTC. Map: Natural Earth.</td></tr>
+</table></td></tr></table></body></html>"""
+
+
+def build_message(batch, to, user, test=False):
+    subject, body = compose(batch)
+    intro = ("This is a test of the Hormuz alert email. The incident below is the most recent one already on "
+             "record, not a new report.") if test else ""
+    if test:
+        subject, body = "[TEST] " + subject, intro + "\n\n" + body
+    ordered = batch if len(batch) == 1 else list(reversed(batch))  # digests list newest first
+    cids = {i["id"]: make_msgid(domain="hormuz-incident-log")[1:-1] for i in ordered if map_png(i)}
+    msg = EmailMessage()
+    msg["From"] = formataddr((os.environ.get("ALERT_FROM_NAME") or "Hormuz Incident Log", user))
+    msg["To"], msg["Subject"] = to, subject
+    msg.set_content(body)
+    msg.add_alternative(compose_html(ordered, cids, intro), subtype="html")
+    html_part = msg.get_payload()[1]
+    for i in ordered:
+        if i["id"] in cids:
+            html_part.add_related(map_png(i), maintype="image", subtype="png", cid=f"<{cids[i['id']]}>",
+                                  filename=f"ukmto-{i['n']}-map.png")
+    return msg
+
+
+def smtp_session():
+    user, password = os.environ.get("SMTP_USER", "").strip(), os.environ.get("SMTP_PASSWORD", "").strip()
+    host, port = os.environ.get("SMTP_HOST") or "smtp.gmail.com", int(os.environ.get("SMTP_PORT") or 465)
+    smtp = smtplib.SMTP_SSL(host, port, timeout=60)
+    smtp.login(user, password)
+    return smtp, user
+
+
 def send_alerts(alerts):
     user, password, to = (os.environ.get(k, "").strip() for k in ("SMTP_USER", "SMTP_PASSWORD", "ALERT_TO"))
     if not alerts:
@@ -274,17 +415,11 @@ def send_alerts(alerts):
         print(f"{len(alerts)} alert(s) pending; email is not configured (SMTP_USER, SMTP_PASSWORD, ALERT_TO).")
         return 0
     batches = [alerts] if len(alerts) >= DIGEST_AT else [[a] for a in alerts]
-    host, port = os.environ.get("SMTP_HOST") or "smtp.gmail.com", int(os.environ.get("SMTP_PORT") or 465)
     sent = 0
-    with smtplib.SMTP_SSL(host, port, timeout=60) as smtp:
-        smtp.login(user, password)
+    smtp, user = smtp_session()
+    with smtp:
         for batch in batches:
-            subject, body = compose(batch)
-            msg = EmailMessage()
-            msg["From"] = formataddr((os.environ.get("ALERT_FROM_NAME") or "Hormuz Incident Log", user))
-            msg["To"], msg["Subject"] = to, subject
-            msg.set_content(body)
-            smtp.send_message(msg)
+            smtp.send_message(build_message(batch, to, user))
             ack([i["id"] for i in batch])  # only after the send succeeded
             sent += 1
     return sent
@@ -301,6 +436,7 @@ def build():
     store = [enrich(i) for i in load(INCIDENTS, [])]
     state = load(STATE, {})
     SITE.mkdir(parents=True, exist_ok=True)
+    ensure_maps(store)
     with CSV_OUT.open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["incident_date_utc", "ukmto_number", "type", "what_happened", "vessel", "location", "place",
@@ -311,7 +447,7 @@ def build():
     payload = {
         "incidents": [{k: i.get(k) for k in ["id", "n", "type", "method", "vessel", "where", "place", "date",
                                               "created", "reportDate", "lat", "lon", "hormuz", "text"]}
-                      for i in store],
+                      | {"map": (MAPS / f"{i['id']}.png").exists()} for i in store],
         "lastChange": state.get("lastChange"),
     }
     blob = json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c")
@@ -344,21 +480,17 @@ def main(argv):
         with smtplib.SMTP_SSL(host, port, timeout=60) as smtp:
             smtp.login(user, password)
         print(f"Email login OK. Alerts go to {len(os.environ.get('ALERT_TO', '').split(','))} recipient(s).")
-    elif cmd == "send-test":  # one sample alert to TEST_TO only, using the latest Hormuz incident
-        user, password, to = (os.environ.get(k, "").strip() for k in ("SMTP_USER", "SMTP_PASSWORD", "TEST_TO"))
-        if not (user and password and to):
-            raise SystemExit("send-test needs SMTP_USER, SMTP_PASSWORD and TEST_TO")
+    elif cmd in ("send-test", "preview-email"):  # sample alert from the latest Hormuz incident
         latest = max((enrich(i) for i in load(INCIDENTS, []) if is_hormuz(i)), key=lambda i: i["date"] or "")
-        subject, body = compose([latest])
-        msg = EmailMessage()
-        msg["From"] = formataddr((os.environ.get("ALERT_FROM_NAME") or "Hormuz Incident Log", user))
-        msg["To"], msg["Subject"] = to, "[TEST] " + subject
-        msg.set_content("This is a test of the Hormuz alert email. The incident below is the most recent one "
-                        "already on record, not a new report.\n\n" + body)
-        host, port = os.environ.get("SMTP_HOST") or "smtp.gmail.com", int(os.environ.get("SMTP_PORT") or 465)
-        with smtplib.SMTP_SSL(host, port, timeout=60) as smtp:
-            smtp.login(user, password)
-            smtp.send_message(msg)
+        if cmd == "preview-email":  # write the email to a file instead of sending: preview-email <out.eml>
+            Path(argv[2]).write_bytes(bytes(build_message([latest], "test@example.com", "alerts@example.com", True)))
+            return
+        to = os.environ.get("TEST_TO", "").strip()
+        if not (to and os.environ.get("SMTP_USER") and os.environ.get("SMTP_PASSWORD")):
+            raise SystemExit("send-test needs SMTP_USER, SMTP_PASSWORD and TEST_TO")
+        smtp, user = smtp_session()
+        with smtp:
+            smtp.send_message(build_message([latest], to, user, test=True))
         print(f"Test email sent (UKMTO #{latest['n']}).")
     elif cmd == "since-days":  # used only by the interim Mac task, which reads the feed via a browser
         print(30)

@@ -3,3 +3,4 @@ data/fetched.json
 __pycache__/
 .DS_Store
 fetch.js
+.preview/

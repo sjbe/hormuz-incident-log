@@ -77,9 +77,13 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .what .meta { color: var(--muted); font-size: 13px; }
 .flag { color: var(--warn); font-size: 12px; margin-top: 2px; }
 .num { font: 400 12px/1.6 var(--font-mono); color: var(--muted); text-align: right; }
-.detail { grid-column: 1 / -1; display: grid; gap: 8px; margin-top: 6px; padding: 12px 14px; border-left: 3px solid var(--rule);
-  background: var(--bg); border-radius: 0 6px 6px 0; font-size: 14px; max-width: 80ch; }
+.detail { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 8px; padding: 14px;
+  background: var(--bg); border-radius: 6px; font-size: 14px; cursor: auto; }
+.detail .text { display: grid; gap: 8px; align-content: start; min-width: 0; max-width: 70ch; }
 .detail p { margin: 0; }
+.detail img { display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: 560 / 300;
+  border: 1px solid var(--rule); border-radius: 6px; background: var(--info-bg); }
+@media (min-width: 900px) { .detail.has-map { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); } }
 .detail .coords { font: 400 12px/1.4 var(--font-mono); color: var(--muted); }
 .empty { padding: 32px 16px; color: var(--muted); text-align: center; }
 footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
@@ -203,12 +207,20 @@ footer a { color: var(--accent); }
       }
       row.appendChild(when); row.appendChild(type); row.appendChild(what); row.appendChild(el('div', 'num', '#' + i.n));
       if (state.open[i.id]) {
-        var det = el('div', 'detail');
-        det.appendChild(el('p', null, i.text || 'No details given.'));
+        var det = el('div', 'detail' + (i.map ? ' has-map' : ''));
+        det.addEventListener('click', function (e) { e.stopPropagation(); });
+        if (i.map) {
+          var img = el('img'); img.src = 'maps/' + encodeURIComponent(i.id) + '.png'; img.loading = 'lazy';
+          img.width = 560; img.height = 300; img.alt = 'Map of the incident position: ' + (i.where || i.place || '');
+          det.appendChild(img);
+        }
+        var txt = el('div', 'text');
+        txt.appendChild(el('p', null, i.text || 'No details given.'));
+        det.appendChild(txt);
         var c = 'UKMTO #' + i.n + ' · ' + (i.place || '');
         if (typeof i.lat === 'number' && typeof i.lon === 'number') c += ' · ' + dms(i.lat, 'N', 'S', 2) + ' ' + dms(i.lon, 'E', 'W', 3);
         if (i.created) c += ' · reported ' + fmtStamp(i.created);
-        det.appendChild(el('p', 'coords', c));
+        txt.appendChild(el('p', 'coords', c));
         row.appendChild(det);
       }
       function toggle() { state.open[i.id] = !state.open[i.id]; renderLog(); var r = document.querySelector('[data-id="' + i.id + '"]'); if (r) r.focus(); }
