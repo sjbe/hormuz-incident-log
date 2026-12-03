@@ -80,6 +80,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .what b { font-weight: 600; }
 .what .meta { color: var(--muted); font-size: 13px; }
 .flag { color: var(--warn); font-size: 12px; margin-top: 2px; }
+.src { display: inline-block; margin-top: 4px; font-size: 13px; color: var(--accent); text-underline-offset: 2px; }
+.src:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 .num { font: 400 12px/1.6 var(--font-mono); color: var(--muted); text-align: right; }
 .detail { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 8px; padding: 14px;
   background: var(--bg); border-radius: 6px; font-size: 14px; cursor: auto; }
@@ -126,7 +128,7 @@ footer a { color: var(--accent); }
 
   <footer>
     <div id="fresh"></div>
-    <div>Dates and times are UTC, as given by UKMTO. "What happened" is a short label taken from the wording of each UKMTO report. Click a row for the full report.</div>
+    <div>Dates and times are UTC, as given by UKMTO. "What happened" is a short label taken from the wording of each UKMTO report. Click a row for the full report, or "UKMTO report" to see it on UKMTO's own site.</div>
     <div><a href="incidents.csv">Download all incidents as CSV</a></div>
   </footer>
 </div>
@@ -213,6 +215,13 @@ footer a { color: var(--accent); }
         var rd = d(i.reportDate);
         what.appendChild(el('div', 'flag', 'Report text gives incident date as ' + fmtDate(rd) + (i.reportDate.length > 10 ? ', ' + fmtTime(rd) : '')));
       }
+      if (i.link) {
+        var rl = el('a', 'src', 'UKMTO report ↗'); rl.href = i.link; rl.target = '_blank'; rl.rel = 'noopener';
+        rl.title = 'Open this report on UKMTO\'s site';
+        rl.addEventListener('click', function (e) { e.stopPropagation(); });
+        rl.addEventListener('keydown', function (e) { e.stopPropagation(); });
+        what.appendChild(rl);
+      }
       row.appendChild(when); row.appendChild(type); row.appendChild(what);
       if (i.map) {
         var src = 'maps/' + encodeURIComponent(i.id) + '.png';
@@ -236,6 +245,7 @@ footer a { color: var(--accent); }
         if (typeof i.lat === 'number' && typeof i.lon === 'number') c += ' · ' + dms(i.lat, 'N', 'S', 2) + ' ' + dms(i.lon, 'E', 'W', 3);
         if (i.created) c += ' · reported ' + fmtStamp(i.created);
         txt.appendChild(el('p', 'coords', c));
+        if (!i.link) txt.appendChild(el('p', 'coords', 'This report has dropped off UKMTO\'s site, which only shows its latest ~80. The text above is the report as UKMTO published it.'));
         row.appendChild(det);
       }
       function toggle() { state.open[i.id] = !state.open[i.id]; renderLog(); var r = document.querySelector('[data-id="' + i.id + '"]'); if (r) r.focus(); }

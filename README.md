@@ -8,3 +8,5 @@ A running log of maritime security incidents that UKMTO reports in the Strait of
 - **Alerts:** these need three repository secrets: `SMTP_USER` (the Gmail address that sends), `SMTP_PASSWORD` (a Gmail app password) and `ALERT_TO` (recipients, comma-separated). `data/state.json` records which incidents have been emailed. Without the secrets, alerts wait and go out once the secrets are added.
 
 "What happened" labels and locations are pulled from the wording of each UKMTO report by simple pattern matching (`METHODS` in `build.py`).
+
+Each incident links to its report on UKMTO's own site (`recent-incidents#<id>`, which opens that report on UKMTO's map). UKMTO only shows what is in its feed, so `data/state.json` keeps the ids of incidents still in the feed (`inFeed`), and incidents that have dropped off get no link.

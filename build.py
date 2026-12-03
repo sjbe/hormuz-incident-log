@@ -48,6 +48,11 @@ FIELDS = ["id", "n", "type", "place", "vessel", "date", "created", "lat", "lon",
 DIGEST_AT = 5  # this many pending alerts or more go out as one digest email
 
 
+def report_url(inc):
+    """UKMTO's own page for the incident: the recent-incidents map, opened on this report."""
+    return f"{SOURCE}#{inc['id']}"
+
+
 # ---------- storage ----------
 
 def load(path, default):
@@ -193,11 +198,16 @@ def merge(fetched):
                 old["lastUpdated"] = fetched.get("fetchedAt")
                 updated.append(item["id"])
     changed = bool(new or updated)
+    # UKMTO's site only shows what is in its feed, so only those incidents get a link to it.
+    in_feed = sorted(i["id"] for i in fetched["items"] if i.get("id"))
+    feed_moved = state.get("inFeed") != in_feed
+    state["inFeed"] = in_feed
     if changed:
         state["lastChange"] = fetched.get("fetchedAt")
         save(INCIDENTS, sorted(store.values(), key=lambda i: (i["date"] or "", i["n"] or 0)))
+    if changed or feed_moved:
         save(STATE, state)
-    if changed or not PAGE.exists():
+    if changed or feed_moved or not PAGE.exists():
         build()
     else:
         ensure_maps(list(store.values()))
@@ -277,6 +287,7 @@ def incident_block(i):
         f"Location: {i['where']}" + (f" ({i['lat']}, {i['lon']})" if i.get("lat") is not None else ""),
         f"UKMTO number: #{i['n']}",
         f"Posted by UKMTO: {fmt_dt(i['created'])}",
+        f"On UKMTO's site: {report_url(i)}",
     ]
     if i.get("reportDate"):
         lines.append(f"Note: the report text gives the incident date as {fmt_dt(i['reportDate'])}.")
@@ -357,6 +368,7 @@ def incident_html(i, cid):
 <tr><td style="padding:12px 24px 20px">
   <div style="font-size:12px;color:#5b6b78;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">UKMTO report</div>
   <div style="font-size:14px;line-height:1.55;color:#14202b;background:#f3f5f7;border-left:3px solid #c9d3db;padding:12px 14px;border-radius:0 6px 6px 0">{e(i['text'] or 'No details given.')}</div>
+  <a href="{e(report_url(i))}" style="display:inline-block;margin-top:8px;font-size:13px;color:#0f4c6e">See this report on UKMTO's site</a>
 </td></tr>"""
 
 
@@ -435,18 +447,23 @@ SKELETON_HEAD = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-
 def build():
     store = [enrich(i) for i in load(INCIDENTS, [])]
     state = load(STATE, {})
+    in_feed = set(state["inFeed"]) if "inFeed" in state else {i["id"] for i in store}
+    for i in store:
+        i["link"] = report_url(i) if i["id"] in in_feed else None
     SITE.mkdir(parents=True, exist_ok=True)
     ensure_maps(store)
     with CSV_OUT.open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["incident_date_utc", "ukmto_number", "type", "what_happened", "vessel", "location", "place",
-                    "lat", "lon", "strait_of_hormuz", "reported_utc", "date_in_report_text_if_different", "details"])
+                    "lat", "lon", "strait_of_hormuz", "reported_utc", "date_in_report_text_if_different", "details",
+                    "ukmto_link"])
         for i in sorted(store, key=lambda i: i["date"] or "", reverse=True):
             w.writerow([i["date"], i["n"], i["type"], i["method"], i["vessel"], i["where"], i["place"], i["lat"],
-                        i["lon"], "yes" if i["hormuz"] else "no", i["created"], i["reportDate"] or "", i["text"]])
+                        i["lon"], "yes" if i["hormuz"] else "no", i["created"], i["reportDate"] or "", i["text"],
+                        i["link"] or ""])
     payload = {
         "incidents": [{k: i.get(k) for k in ["id", "n", "type", "method", "vessel", "where", "place", "date",
-                                              "created", "reportDate", "lat", "lon", "hormuz", "text"]}
+                                              "created", "reportDate", "lat", "lon", "hormuz", "text", "link"]}
                       | {"map": (MAPS / f"{i['id']}.png").exists()} for i in store],
         "lastChange": state.get("lastChange"),
     }
