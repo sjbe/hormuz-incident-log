@@ -1025,5 +1025,18 @@
   "lon": 56.483,
   "text": "UKMTO has received a verified report of an incident involving an LNG Tanker struck by an unknown projectile whilst transiting outbound the Strait of Hormuz. Crew are reported safe. Damage assessment and environmental impact unknown at present.",
   "firstSeen": "2026-12-02T17:48:43.360Z"
+ },
+ {
+  "id": "ad652224-c814-4840-8058-2c431bf59637",
+  "n": 230,
+  "type": "Suspicious Activity",
+  "place": "Gulf of Oman",
+  "vessel": "Tanker",
+  "date": "2026-12-04T12:50:00Z",
+  "created": "2026-12-04T12:52:37Z",
+  "lat": 25.15,
+  "lon": 56.517,
+  "text": "UKMTO has received a report of an incident 9NM east of Fujairah, UAE. The Company Security Officer reported the Tanker experiencing a fire in the engine room, the cause of the fire is unconfirmed at this time. Reports indicate that some crew members have sustained injuries and local authorities are providing assistance as required. There is no report of environmental impact at this time.",
+  "firstSeen": "2026-12-04T19:21:59Z"
  }
 ]
