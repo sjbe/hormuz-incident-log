@@ -1065,5 +1065,18 @@
   "lon": 56.65,
   "text": "UKMTO has received a time-late report of an incident 15NM east of Dibba, UAE. Military authorities have reported that a Tanker was struck by unknown projectile whilst at anchor. Condition of the vessel and crew are unknown at present time. No environmental impact has been reported.",
   "firstSeen": "2026-12-05T10:31:53Z"
+ },
+ {
+  "id": "dc79bb94-bdc7-4ccf-8071-e5eef8b21b2c",
+  "n": 233,
+  "type": "Suspicious Activity",
+  "place": "Gulf of Oman",
+  "vessel": "Tanker",
+  "date": "2026-12-05T12:05:00Z",
+  "created": "2026-12-05T12:07:46Z",
+  "lat": 25.133,
+  "lon": 56.533,
+  "text": "UKMTO has received a report of an incident 10NM east of Fujairah, UAE. The verified report stated that a Tanker has been involved in a maritime security incident whilst at anchor. The condition of the vessel and crew are unknown at present. No environmental impact has been reported. Update 001: UKMTO has reclassified this incident as an Attack following a verified report from military authorities. 3 Crew members have been evacuated to hospital.",
+  "firstSeen": "2026-12-05T18:58:32Z"
  }
 ]
