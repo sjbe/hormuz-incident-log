@@ -1029,14 +1029,15 @@
  {
   "id": "ad652224-c814-4840-8058-2c431bf59637",
   "n": 230,
-  "type": "Suspicious Activity",
+  "type": "Attack",
   "place": "Gulf of Oman",
   "vessel": "Tanker",
-  "date": "2026-12-04T12:50:00Z",
+  "date": "2026-12-04T11:00:00Z",
   "created": "2026-12-04T12:52:37Z",
   "lat": 25.15,
   "lon": 56.517,
-  "text": "UKMTO has received a report of an incident 9NM east of Fujairah, UAE. The Company Security Officer reported the Tanker experiencing a fire in the engine room, the cause of the fire is unconfirmed at this time. Reports indicate that some crew members have sustained injuries and local authorities are providing assistance as required. There is no report of environmental impact at this time.",
-  "firstSeen": "2026-12-04T19:21:59Z"
+  "text": "UKMTO has received a report of an incident 9NM east of Fujairah, UAE. The Company Security Officer reported the Tanker experiencing a fire in the engine room, the cause of the fire is unconfirmed at this time. Reports indicate that some crew members have sustained injuries and local authorities are providing assistance as required. There is no report of environmental impact at this time. Update – 001: UKMTO has reclassified this incident as an Attack following a verified report that the fire was caused by an unknown projectile.",
+  "firstSeen": "2026-12-04T19:21:59Z",
+  "lastUpdated": "2026-12-05T01:59:36Z"
  }
 ]
