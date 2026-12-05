@@ -1039,5 +1039,31 @@
   "text": "UKMTO has received a report of an incident 9NM east of Fujairah, UAE. The Company Security Officer reported the Tanker experiencing a fire in the engine room, the cause of the fire is unconfirmed at this time. Reports indicate that some crew members have sustained injuries and local authorities are providing assistance as required. There is no report of environmental impact at this time. Update – 001: UKMTO has reclassified this incident as an Attack following a verified report that the fire was caused by an unknown projectile.",
   "firstSeen": "2026-12-04T19:21:59Z",
   "lastUpdated": "2026-12-05T01:59:36Z"
+ },
+ {
+  "id": "edb3fbfd-8a84-426d-8d6a-271d29ebc4ff",
+  "n": 231,
+  "type": "Attack",
+  "place": "Gulf of Oman",
+  "vessel": "Tanker",
+  "date": "2026-12-05T08:24:00Z",
+  "created": "2026-12-05T08:26:07Z",
+  "lat": 25.217,
+  "lon": 56.683,
+  "text": "UKMTO has received a report of an incident 18NM east of Fujairah, United Arab Emirates. The CSO hasreported the Tanker was struck by an unknown projectile which caused a fire, but has since been extinguished. All crew are safe and accounted for and no environmental impact has been reported.",
+  "firstSeen": "2026-12-05T10:31:53Z"
+ },
+ {
+  "id": "fe4fad4f-596e-44cc-861d-e7d5dea719bf",
+  "n": 232,
+  "type": "Attack",
+  "place": "Gulf of Oman",
+  "vessel": "Other",
+  "date": "2026-12-05T09:48:00Z",
+  "created": "2026-12-05T09:50:38Z",
+  "lat": 25.6,
+  "lon": 56.65,
+  "text": "UKMTO has received a time-late report of an incident 15NM east of Dibba, UAE. Military authorities have reported that a Tanker was struck by unknown projectile whilst at anchor. Condition of the vessel and crew are unknown at present time. No environmental impact has been reported.",
+  "firstSeen": "2026-12-05T10:31:53Z"
  }
 ]
