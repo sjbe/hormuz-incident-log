@@ -1078,5 +1078,18 @@
   "lon": 56.533,
   "text": "UKMTO has received a report of an incident 10NM east of Fujairah, UAE. The verified report stated that a Tanker has been involved in a maritime security incident whilst at anchor. The condition of the vessel and crew are unknown at present. No environmental impact has been reported. Update 001: UKMTO has reclassified this incident as an Attack following a verified report from military authorities. 3 Crew members have been evacuated to hospital.",
   "firstSeen": "2026-12-05T18:58:32Z"
+ },
+ {
+  "id": "7de1a076-bf15-4567-b885-9ad7fcc860a0",
+  "n": 234,
+  "type": "Attack",
+  "place": "Gulf of Oman",
+  "vessel": "Tanker",
+  "date": "2026-12-06T11:58:00Z",
+  "created": "2026-12-06T12:00:38Z",
+  "lat": 25.417,
+  "lon": 56.6,
+  "text": "UKMTO has received a report of an incident 13NM east of Khor Fakkan, UAE. The Company Security Officer reported that a Tanker was struck by an unknown projectile whilst at anchor. All crew are safe and accounted for and no environmental impact has been reported.",
+  "firstSeen": "2026-12-06T17:28:22Z"
  }
 ]
