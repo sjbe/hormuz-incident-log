@@ -1091,5 +1091,18 @@
   "lon": 56.6,
   "text": "UKMTO has received a report of an incident 13NM east of Khor Fakkan, UAE. The Company Security Officer reported that a Tanker was struck by an unknown projectile whilst at anchor. All crew are safe and accounted for and no environmental impact has been reported.",
   "firstSeen": "2026-12-06T17:28:22Z"
+ },
+ {
+  "id": "afc89810-489c-43b4-af10-574870b27980",
+  "n": 28082035,
+  "type": "Advisory",
+  "place": "Gulf of Oman",
+  "vessel": "Tanker",
+  "date": "2026-12-06T16:00:00Z",
+  "created": "2026-12-06T21:13:29Z",
+  "lat": 24.983,
+  "lon": 56.917,
+  "text": "UKMTO has received a report of a maritime security incident involving an LPG tanker and military forces. There are no reported casualties. Damage assessment and environmental impact are unknown at time of report.",
+  "firstSeen": "2026-12-06T23:37:04Z"
  }
 ]
