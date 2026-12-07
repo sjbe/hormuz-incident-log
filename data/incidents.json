@@ -1094,7 +1094,7 @@
  },
  {
   "id": "afc89810-489c-43b4-af10-574870b27980",
-  "n": 28082035,
+  "n": 235,
   "type": "Advisory",
   "place": "Gulf of Oman",
   "vessel": "Tanker",
@@ -1103,6 +1103,7 @@
   "lat": 24.983,
   "lon": 56.917,
   "text": "UKMTO has received a report of a maritime security incident involving an LPG tanker and military forces. There are no reported casualties. Damage assessment and environmental impact are unknown at time of report.",
-  "firstSeen": "2026-12-06T23:37:04Z"
+  "firstSeen": "2026-12-06T23:37:04Z",
+  "lastUpdated": "2026-12-07T04:40:00Z"
  }
 ]
