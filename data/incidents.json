@@ -1105,5 +1105,18 @@
   "text": "UKMTO has received a report of a maritime security incident involving an LPG tanker and military forces. There are no reported casualties. Damage assessment and environmental impact are unknown at time of report.",
   "firstSeen": "2026-12-06T23:37:04Z",
   "lastUpdated": "2026-12-07T04:40:00Z"
+ },
+ {
+  "id": "ffcea350-6769-433f-ba40-ba836078a74a",
+  "n": 236,
+  "type": "Attack",
+  "place": "Strait of Hormuz",
+  "vessel": "Tanker",
+  "date": "2026-12-07T15:32:00Z",
+  "created": "2026-12-07T15:35:30Z",
+  "lat": 26.392,
+  "lon": 56.239,
+  "text": "UKMTO WARNING 236-26 - ATTACK Incident Date: 07 Dec 2026 Incident Time: 0915UTC Source: Company Security Officer UKMTO has received a report of an incident within the Strait of Hormuz. The Company Security Officer for a Tanker reports being struck by an unknown projectile. There is no reported environmental impact or damage to the vessel at the time of this report. The crew are reported as safe.",
+  "firstSeen": "2026-12-07T16:22:06Z"
  }
 ]
