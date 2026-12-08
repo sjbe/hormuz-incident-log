@@ -16,6 +16,8 @@ Email settings come from environment variables (GitHub repository secrets):
   SMTP_HOST, SMTP_PORT       optional, default smtp.gmail.com:465
   PAGE_URL                   optional link to the public page (default: GitHub Pages URL)
 Without SMTP_USER/SMTP_PASSWORD/ALERT_TO, alerts stay pending and are sent on a later run.
+Only reports UKMTO posted in the last ALERT_MAX_AGE_DAYS (default 3) are emailed: when the feed reaches
+further back and turns up older reports, they go into the log without an alert.
 """
 import csv
 import html
@@ -25,7 +27,7 @@ import re
 import smtplib
 import sys
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
 from email.utils import formataddr, make_msgid
 from pathlib import Path
@@ -46,6 +48,7 @@ API = "https://sccd.royalnavy.mod.uk/api/ukmto/all"
 SOURCE = "https://www.ukmto.org/recent-incidents"
 FIELDS = ["id", "n", "type", "place", "vessel", "date", "created", "lat", "lon", "text"]
 DIGEST_AT = 5  # this many pending alerts or more go out as one digest email
+ALERT_MAX_AGE_DAYS = float(os.environ.get("ALERT_MAX_AGE_DAYS") or 3)  # older reports are logged, not emailed
 
 
 def report_url(inc):
@@ -211,7 +214,9 @@ def merge(fetched):
         build()
     else:
         ensure_maps(list(store.values()))
-    return {"new": new, "updated": updated, "changed": changed, "pending_alerts": pending()}
+    too_old = [i for i in new if is_hormuz(store[i]) and not recent(store[i])]
+    return {"new": new, "updated": updated, "changed": changed, "too_old_to_alert": too_old,
+            "pending_alerts": pending()}
 
 
 def map_png(i):
@@ -237,9 +242,26 @@ def ensure_maps(store):
         map_png(i)
 
 
-def pending():
+def parse_iso(iso):
+    try:
+        t = datetime.fromisoformat((iso or "").replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
+def recent(inc, now=None):
+    """Whether UKMTO posted the report recently enough to email. Without a usable date, it counts as recent."""
+    posted = parse_iso(inc.get("created")) or parse_iso(inc.get("date"))
+    if posted is None:
+        return True
+    return posted >= (now or datetime.now(timezone.utc)) - timedelta(days=ALERT_MAX_AGE_DAYS)
+
+
+def pending(now=None):
+    """Hormuz incidents not yet emailed and posted recently enough to be news."""
     alerted = set(load(STATE, {"alerted": []})["alerted"])
-    rows = [enrich(i) for i in load(INCIDENTS, []) if is_hormuz(i) and i["id"] not in alerted]
+    rows = [enrich(i) for i in load(INCIDENTS, []) if is_hormuz(i) and i["id"] not in alerted and recent(i, now)]
     return sorted(rows, key=lambda i: i["date"] or "")
 
 
@@ -482,6 +504,7 @@ def main(argv):
         result = merge(fetch_feed())
         sent = send_alerts(result["pending_alerts"])
         print(json.dumps({"new": len(result["new"]), "updated": len(result["updated"]),
+                          "old_hormuz_reports_not_emailed": len(result["too_old_to_alert"]),
                           "pending_alerts": len(result["pending_alerts"]), "emails_sent": sent}))
     elif cmd == "merge" and len(argv) == 3:
         print(json.dumps(merge(read_fetch(argv[2])), ensure_ascii=False))

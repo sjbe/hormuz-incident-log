@@ -5,7 +5,7 @@ A running log of maritime security incidents that UKMTO reports in the Strait of
 - **Page:** `docs/index.html`, published with GitHub Pages. `docs/incidents.csv` has the same data as a spreadsheet.
 - **Data bank:** `data/incidents.json` keeps every incident ever seen. UKMTO's own feed only holds the latest ~80 reports, so older ones live only here.
 - **Schedule:** `.github/workflows/update.yml` runs `python3 build.py update` about every 15 minutes. It reads the UKMTO feed (`https://sccd.royalnavy.mod.uk/api/ukmto/all`), the same data behind https://www.ukmto.org/recent-incidents. It then adds new or updated incidents, rebuilds the page and emails any new Strait of Hormuz incident.
-- **Alerts:** these need three repository secrets: `SMTP_USER` (the Gmail address that sends), `SMTP_PASSWORD` (a Gmail app password) and `ALERT_TO` (recipients, comma-separated). `data/state.json` records which incidents have been emailed. Without the secrets, alerts wait and go out once the secrets are added.
+- **Alerts:** these need three repository secrets: `SMTP_USER` (the Gmail address that sends), `SMTP_PASSWORD` (a Gmail app password) and `ALERT_TO` (recipients, comma-separated). `data/state.json` records which incidents have been emailed. Without the secrets, alerts wait and go out once the secrets are added. Only reports UKMTO posted in the last 3 days are emailed (set `ALERT_MAX_AGE_DAYS` to change this): if the feed starts reaching further back and turns up older reports, they go into the log and onto the page without an alert.
 
 "What happened" labels and locations are pulled from the wording of each UKMTO report by simple pattern matching (`METHODS` in `build.py`).
 
