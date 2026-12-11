@@ -2951,5 +2951,18 @@
   "lon": 53.617,
   "text": "UKMTO WARNING 238-26 Incident Date: 08 Dec 2026 Incident time: 0540 UTC Source: Master UKMTO has received a report of an incident 103NM southeast of Nishtun, Yemen. The Master of a cargo vessel reports they were approached by one small craft, red in colour with 6 POB. The small craft opened fire on the vessel whilst attempting to approach in position 14° 47’N 053° 37’E. The small craft departed the area in a northerly direction following return fire from the onboard armed security team. All the crew are safe and no damage reported.",
   "firstSeen": "2026-12-08T17:01:47Z"
+ },
+ {
+  "id": "cf2261fe-f3bc-44c0-bbd8-d738def8e454",
+  "n": 239,
+  "type": "Attack",
+  "place": "Gulf of Aden",
+  "vessel": "Tanker",
+  "date": "2026-12-11T07:30:00Z",
+  "created": "2026-12-11T09:40:46Z",
+  "lat": 11.933,
+  "lon": 44.483,
+  "text": "UKMTO has received a report from the CSO that a Tanker was approached by one small skiff with 5 persons onboard whilst transiting the Gulf of Aden 60NM south west of Aden. The small skiff fired several shots towards the Tanker and the Armed Security Team were deployed and returned fired resulting in the skiff departing the scene. Military authorities in the area are responding to the incident and providing assistance. The CSO of the vessel has reported that the crew and vessel are safe.",
+  "firstSeen": "2026-12-11T11:42:46Z"
  }
 ]
