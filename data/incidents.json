@@ -2964,5 +2964,31 @@
   "lon": 44.483,
   "text": "UKMTO has received a report from the CSO that a Tanker was approached by one small skiff with 5 persons onboard whilst transiting the Gulf of Aden 60NM south west of Aden. The small skiff fired several shots towards the Tanker and the Armed Security Team were deployed and returned fired resulting in the skiff departing the scene. Military authorities in the area are responding to the incident and providing assistance. The CSO of the vessel has reported that the crew and vessel are safe.",
   "firstSeen": "2026-12-11T11:42:46Z"
+ },
+ {
+  "id": "f0b6467f-fee7-4406-8814-60073202e15b",
+  "n": 239,
+  "type": "Attack",
+  "place": "Gulf of Aden",
+  "vessel": "Tanker",
+  "date": "2026-12-11T07:30:00Z",
+  "created": "2026-12-11T14:25:45Z",
+  "lat": 11.933,
+  "lon": 44.483,
+  "text": "UKMTO has received a report from the CSO that a Tanker was approached by one small skiff with 5 persons onboard whilst transiting the Gulf of Aden 60NM south west of Aden. The small skiff fired several shots towards the Tanker and the Armed Security Team were deployed and returned fired resulting in the skiff departing the scene. Military authorities in the area are responding to the incident and providing assistance. The CSO of the vessel has reported that the crew and vessel are safe.",
+  "firstSeen": "2026-12-12T04:33:07Z"
+ },
+ {
+  "id": "c0669d58-b4c1-401c-bfbe-b4bd876b4871",
+  "n": 240,
+  "type": "Attack",
+  "place": "Strait of Hormuz",
+  "vessel": "Tanker",
+  "date": "2026-12-11T15:35:00Z",
+  "created": "2026-12-12T00:22:16Z",
+  "lat": 26.383,
+  "lon": 56.4,
+  "text": "UKMTO WARNING 240-26 - ATTACK Incident Date: 11 Dec 2026 Incident Time: 1535UTC UKMTO has received a time-late report of an incident 15NM northeast of Khasab, Oman. A Tanker has been struck on the port side by an unknown projectile whilst transiting outbound in the Strait of Hormuz. All crew are reported safe and accounted for. No environmental impact has been reported.",
+  "firstSeen": "2026-12-12T04:33:07Z"
  }
 ]
