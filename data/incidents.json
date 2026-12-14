@@ -2990,5 +2990,31 @@
   "lon": 56.4,
   "text": "UKMTO WARNING 240-26 - ATTACK Incident Date: 11 Dec 2026 Incident Time: 1535UTC UKMTO has received a time-late report of an incident 15NM northeast of Khasab, Oman. A Tanker has been struck on the port side by an unknown projectile whilst transiting outbound in the Strait of Hormuz. All crew are reported safe and accounted for. No environmental impact has been reported.",
   "firstSeen": "2026-12-12T04:33:07Z"
+ },
+ {
+  "id": "f5d6ce0c-c771-42b1-9a68-a3a60920da22",
+  "n": 241,
+  "type": "Attack",
+  "place": "Strait of Hormuz",
+  "vessel": "Tanker",
+  "date": "2026-12-14T00:05:00Z",
+  "created": "2026-12-14T01:54:49Z",
+  "lat": 26.25,
+  "lon": 56.55,
+  "text": "UKMTO WARNING 241-26 - ATTACK Incident Date: 14 Dec 2026 Incident Time: 0005UTC UKMTO has received a report of an incident 11NM northeast of Limah, Oman. A tanker on an outbound transit of the Strait of Hormuz was struck on the starboard side by an unknown projectile causing a fire onboard. No casualties are reported at this time. Environmental impact is unknown at this time.",
+  "firstSeen": "2026-12-14T14:09:15Z"
+ },
+ {
+  "id": "4f11bb76-b865-4605-9d83-15870adbd8d3",
+  "n": 242,
+  "type": "Attack",
+  "place": "Strait of Hormuz",
+  "vessel": "Tanker",
+  "date": "2026-12-14T10:32:00Z",
+  "created": "2026-12-14T10:36:58Z",
+  "lat": 26.567,
+  "lon": 56.5,
+  "text": "UKMTO has received a time-late report of an incident in the Strait of Hormuz. A verified source has reported a Tanker was involved in a maritime security incident whilst transiting the Strait of Hormuz inbound. There are no reports of injury to the tankers crew, and no environmental impact has been reported.",
+  "firstSeen": "2026-12-14T14:09:15Z"
  }
 ]
