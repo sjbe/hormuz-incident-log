@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: write
+  actions: read  # ops.py check-pi reads when the Pi last checked in
 
 concurrency:
   group: ukmto-update
@@ -61,6 +62,16 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           ALERT_TO: ${{ secrets.ALERT_TO }}
         run: python3 build.py update
+
+      - name: Check that the Pi is checking in
+        if: ${{ !inputs.check_email && !inputs.send_test }}
+        continue-on-error: true  # a problem here must not stop the new data from being saved
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          OPS_ALERT_TO: ${{ secrets.OPS_ALERT_TO }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 ops.py check-pi
 
       - name: Save changes
         if: ${{ !inputs.check_email && !inputs.send_test }}

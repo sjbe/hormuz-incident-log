@@ -1,0 +1,44 @@
+name: Pi check-in
+
+# Started every hour by the Raspberry Pi (pi/poll.py) with the result of its health checks. A run with a
+# subject emails that problem to OPS_ALERT_TO. Each update run checks that these runs keep coming
+# (ops.py check-pi), so a Pi that goes quiet is reported too.
+on:
+  workflow_dispatch:
+    inputs:
+      subject:
+        description: "Problem to email; leave empty for an all-clear check-in"
+        type: string
+        default: ""
+      message:
+        description: "Details of the problem"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  checkin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: All clear
+        if: ${{ inputs.subject == '' }}
+        run: echo "The Pi checked in with no problems."
+
+      - uses: actions/checkout@v4
+        if: ${{ inputs.subject != '' }}
+        with:
+          sparse-checkout: ops.py
+          sparse-checkout-cone-mode: false
+
+      - name: Email the problem
+        if: ${{ inputs.subject != '' }}
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          OPS_ALERT_TO: ${{ secrets.OPS_ALERT_TO }}
+          OPS_SUBJECT: ${{ inputs.subject }}
+          OPS_MESSAGE: ${{ inputs.message }}
+        run: python3 ops.py email

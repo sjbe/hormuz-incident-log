@@ -6,71 +6,240 @@ office networks, so the Pi watches the feed from home. When the feed changes it 
 workflow (workflow_dispatch), which merges the reports, rebuilds the page and sends any alerts. The
 email password and everything else stay in GitHub; the Pi only holds a token that can start workflows.
 
+Once an hour it also checks the whole system and reports to the "Pi check-in" workflow (health.yml),
+which emails any problem to OPS_ALERT_TO. GitHub in turn notices if these check-ins stop (ops.py).
+The hourly checks:
+  - the Pi has been unable to read UKMTO's feed for over FEED_DOWN_MINUTES
+  - a report has been in UKMTO's feed for over LATE_MINUTES but is not in the published log
+  - a Strait of Hormuz report has been in the log for over LATE_MINUTES without being emailed
+  - the latest update workflow run failed
+  - this Pi's GitHub token expires within TOKEN_WARN_DAYS
+A problem is emailed when it first appears, again every REPEAT_HOURS while it lasts, and once when it clears.
+
 Files, in ~/.config/hormuz-poller/:
-  token   a fine-grained GitHub token for this repository only, with Actions: read and write
-  state   fingerprint of the feed at the last workflow start (written by this script)
-Prints only when it starts the workflow or something fails, so the cron log stays small.
+  token        a fine-grained GitHub token for this repository only, with Actions: read and write
+  state.json   what this script remembers between runs (written by it)
+Prints only when it starts a workflow or something fails, so the cron log stays small.
+  python3 poll.py            normal run (cron)
+  python3 poll.py --check    run the hourly checks now and print them, without starting any workflow
 """
 import hashlib
 import json
 import sys
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 FEED = "https://sccd.royalnavy.mod.uk/api/ukmto/all"
-DISPATCH = "https://api.github.com/repos/sjbe/hormuz-incident-log/actions/workflows/update.yml/dispatches"
+REPO = "sjbe/hormuz-incident-log"
+API = f"https://api.github.com/repos/{REPO}"
+RAW = f"https://raw.githubusercontent.com/{REPO}/main"
 CONF = Path.home() / ".config" / "hormuz-poller"
 # The fields build.py stores: a change in any of them is worth a workflow run.
 KEYS = ["sitecoreId", "incidentNumber", "incidentTypeName", "place", "vesselType", "utcDateOfIncident",
         "utcDateCreated", "locationLatitude", "locationLongitude", "otherDetails"]
+CHECK_EVERY_MINUTES = 55  # cron runs every 5, so this means about once an hour
+LATE_MINUTES = 30
+FEED_DOWN_MINUTES = 60
+ALERT_MAX_AGE_DAYS = 3  # as in build.py: older reports are logged, not emailed
+TOKEN_WARN_DAYS = 14
+REPEAT_HOURS = 12
+
+
+def now():
+    return datetime.now(timezone.utc)
+
+
+def iso(t):
+    return t.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse(s):
+    if not s:
+        return None
+    try:
+        t = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
 
 
 def log(msg):
-    print(f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ} {msg}", flush=True)
+    print(f"{iso(now())} {msg}", flush=True)
 
 
-def fingerprint():
-    req = urllib.request.Request(FEED, headers={"User-Agent": "hormuz-incident-log/1.0", "Accept": "application/json"})
+def get(url, headers=None):
+    req = urllib.request.Request(url, headers={"User-Agent": "hormuz-incident-log/1.0", **(headers or {})})
     with urllib.request.urlopen(req, timeout=60) as r:
-        feed = json.loads(r.read().decode("utf-8"))
-    if not isinstance(feed, list) or not feed:
-        raise ValueError(f"unexpected feed: {type(feed).__name__} of length {len(feed) if hasattr(feed, '__len__') else '?'}")
+        return json.loads(r.read().decode("utf-8")), r.headers
+
+
+def github(path, token, body=None):
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+               "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "hormuz-incident-log-pi"}
+    req = urllib.request.Request(API + path, headers=headers, method="POST" if body else "GET",
+                                 data=json.dumps(body).encode() if body else None)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return (json.loads(r.read() or b"null") if r.status != 204 else None), r.headers
+
+
+def dispatch(workflow, token, inputs=None):
+    github(f"/actions/workflows/{workflow}/dispatches", token, {"ref": "main", "inputs": inputs or {}})
+
+
+def load_state():
+    try:
+        return json.loads((CONF / "state.json").read_text())
+    except (FileNotFoundError, ValueError):
+        old = CONF / "state"  # the first version kept only the fingerprint
+        return {"fingerprint": old.read_text().strip()} if old.exists() else {}
+
+
+def save_state(state):
+    CONF.mkdir(parents=True, exist_ok=True)
+    tmp = CONF / "state.json.tmp"
+    tmp.write_text(json.dumps(state, indent=1) + "\n")
+    tmp.replace(CONF / "state.json")
+    (CONF / "state").unlink(missing_ok=True)
+
+
+# ---------- the checks ----------
+
+def is_hormuz(inc):
+    return "hormuz" in (inc.get("place") or "").lower() or "strait of hormuz" in (inc.get("text") or "").lower()
+
+
+def label(inc):
+    return f"#{inc.get('n')} ({inc.get('place') or 'unknown place'}, posted {inc.get('created') or '?'})"
+
+
+def find_problems(state, token, t):
+    """{key: text} of everything wrong right now. Keys stay the same while a problem lasts."""
+    problems = {}
+    down = parse(state.get("feedErrorSince"))
+    if down and t - down > timedelta(minutes=FEED_DOWN_MINUTES):
+        problems["feed"] = (f"The Pi has not been able to read UKMTO's feed since {down:%d %b %H:%M} UTC. "
+                            f"Last error: {state.get('feedError')}")
+    late = t - timedelta(minutes=LATE_MINUTES)
+    try:
+        log_items, _ = get(f"{RAW}/data/incidents.json")
+        log_state, _ = get(f"{RAW}/data/state.json")
+    except Exception as e:  # noqa: BLE001
+        problems["published"] = f"The Pi could not read the published log from GitHub: {e}"
+    else:
+        logged = {i["id"] for i in log_items}
+        superseded = set(log_state.get("superseded", {}))
+        first_seen = state.get("firstSeen", {})
+        missing = [i for i, seen in first_seen.items()
+                   if i not in logged and i not in superseded and parse(seen) < late]
+        if missing:
+            problems["missing"] = (f"{len(missing)} report(s) have been in UKMTO's feed for over {LATE_MINUTES} "
+                                   "minutes but are not in the published log, so the update workflow is not "
+                                   "running or not saving. UKMTO ids: " + ", ".join(sorted(missing)[:10]))
+        alerted = set(log_state.get("alerted", []))
+        recent = t - timedelta(days=ALERT_MAX_AGE_DAYS)
+        unsent = [i for i in log_items
+                  if is_hormuz(i) and i["id"] not in alerted and (parse(i.get("created")) or t) >= recent
+                  and (parse(i.get("firstSeen")) or t) < late]
+        if unsent:
+            problems["unsent"] = (f"{len(unsent)} Strait of Hormuz report(s) are in the log but have not been "
+                                  "emailed after " + f"{LATE_MINUTES} minutes: " + ", ".join(map(label, unsent)) +
+                                  ". Check the email settings (SMTP_USER, SMTP_PASSWORD, ALERT_TO) and the latest "
+                                  "update run.")
+    try:
+        runs, headers = github("/actions/workflows/update.yml/runs?per_page=1&status=completed", token)
+    except Exception as e:  # noqa: BLE001
+        problems["github"] = f"The Pi could not read the update workflow's runs from GitHub: {e}"
+    else:
+        run = (runs.get("workflow_runs") or [None])[0]
+        if run and run.get("conclusion") in ("failure", "timed_out", "startup_failure"):
+            problems["run-failed"] = (f"The latest update workflow run {run.get('conclusion').replace('_', ' ')}"
+                                      f" ({run.get('created_at')}): {run.get('html_url')}")
+        expires = headers.get("github-authentication-token-expiration")
+        if expires:
+            try:
+                when = datetime.strptime(expires.replace(" UTC", " +0000"), "%Y-%m-%d %H:%M:%S %z")
+            except ValueError:
+                when = None
+            if when and when - t < timedelta(days=TOKEN_WARN_DAYS):
+                problems["token"] = (f"The Pi's GitHub token expires on {when:%d %b %Y}. Make a new fine-grained "
+                                     f"token for {REPO} with Actions: read and write, then save it on the Pi with: "
+                                     "ssh -t trumppi 'umask 077; cat > ~/.config/hormuz-poller/token'")
+    return problems
+
+
+def report(state, problems, token, t):
+    """Check in with GitHub, emailing a problem only when it is new, has lasted REPEAT_HOURS, or has cleared."""
+    before = state.get("problems", {})
+    emailed = parse(state.get("problemsEmailedAt"))
+    inputs = {}
+    if problems and (set(problems) - set(before) or not emailed or t - emailed > timedelta(hours=REPEAT_HOURS)):
+        inputs = {"subject": "problem found by the Pi's hourly check" if len(problems) == 1
+                  else f"{len(problems)} problems found by the Pi's hourly check",
+                  "message": "\n\n".join(problems.values())}
+    elif before and not problems:
+        inputs = {"subject": "all clear again", "message": "The Pi's hourly check found no problems. Earlier:\n\n"
+                  + "\n\n".join(before.values())}
+    dispatch("health.yml", token, inputs)
+    if inputs:
+        log(f"checked: {len(problems)} problem(s); emailed: {inputs['subject']}")
+        state["problemsEmailedAt"] = iso(t) if problems else None
+    state["problems"] = problems
+
+
+# ---------- main ----------
+
+def poll(state, t):
+    """Read the feed and remember when each report was first seen. Returns (fingerprint, count) or None."""
+    try:
+        feed, _ = get(FEED, {"Accept": "application/json"})
+        if not isinstance(feed, list) or not feed:
+            raise ValueError(f"unexpected feed: {str(feed)[:80]}")
+    except Exception as e:  # noqa: BLE001 - logged, retried next run, reported by the hourly check
+        state.setdefault("feedErrorSince", iso(t))
+        state["feedError"] = str(e)[:300]
+        log(f"feed error: {e}")
+        return None
+    state.pop("feedErrorSince", None)
+    state.pop("feedError", None)
+    seen = state.get("firstSeen", {})
+    state["firstSeen"] = {x["sitecoreId"]: seen.get(x["sitecoreId"], iso(t)) for x in feed if x.get("sitecoreId")}
     rows = sorted(json.dumps([x.get(k) for k in KEYS], ensure_ascii=False) for x in feed)
     return hashlib.sha256("\n".join(rows).encode()).hexdigest(), len(feed)
 
 
-def start_workflow(token):
-    req = urllib.request.Request(DISPATCH, data=b'{"ref":"main"}', method="POST", headers={
-        "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "hormuz-incident-log-pi"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        if r.status != 204:
-            raise RuntimeError(f"GitHub answered {r.status}")
-
-
-def main():
-    state_file, token_file = CONF / "state", CONF / "token"
-    try:
-        fp, count = fingerprint()
-    except Exception as e:  # noqa: BLE001 - any failure is logged and retried on the next run
-        log(f"feed error: {e}")
-        return 1
-    if state_file.exists() and state_file.read_text().strip() == fp:
+def main(argv):
+    t, state = now(), load_state()
+    token_file = CONF / "token"
+    token = token_file.read_text().strip() if token_file.exists() else ""
+    if "--check" in argv:
+        poll(state, t)
+        problems = find_problems(state, token, t)
+        print(json.dumps(problems, indent=1) if problems else "No problems found.")
         return 0
-    if not token_file.exists():
-        log(f"feed changed ({count} reports) but there is no token at {token_file}; not starting the workflow")
+    if not token:
+        log(f"no token at {token_file}; not starting any workflow")
         return 1
-    try:
-        start_workflow(token_file.read_text().strip())
-    except Exception as e:  # noqa: BLE001
-        log(f"could not start the workflow: {e}")
-        return 1  # state not saved, so the next run tries again
-    CONF.mkdir(parents=True, exist_ok=True)
-    state_file.write_text(fp + "\n")
-    log(f"feed changed ({count} reports); started the update workflow")
-    return 0
+    status = 0
+    result = poll(state, t)
+    if result and result[0] != state.get("fingerprint"):
+        try:
+            dispatch("update.yml", token)
+            state["fingerprint"] = result[0]
+            log(f"feed changed ({result[1]} reports); started the update workflow")
+        except Exception as e:  # noqa: BLE001 - fingerprint not saved, so the next run tries again
+            log(f"could not start the update workflow: {e}")
+            status = 1
+    if t - (parse(state.get("lastCheck")) or datetime.min.replace(tzinfo=timezone.utc)) >= timedelta(minutes=CHECK_EVERY_MINUTES):
+        try:
+            report(state, find_problems(state, token, t), token, t)
+            state["lastCheck"] = iso(t)
+        except Exception as e:  # noqa: BLE001 - GitHub notices the missing check-in and emails
+            log(f"could not check in with GitHub: {e}")
+            status = 1
+    save_state(state)
+    return status
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv))
