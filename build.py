@@ -179,13 +179,67 @@ def enrich(inc):
 
 # ---------- merge ----------
 
+REISSUE_WINDOW_DAYS = 30  # UKMTO numbers restart every year, so a repeated number only counts within this window
+
+
+def withdrawn(inc):
+    """UKMTO blanks a report it withdraws down to the word 'remove'."""
+    return (inc.get("text") or "").strip().lower() == "remove"
+
+
+def drop_reissued(store, in_feed, state):
+    """Keep one report per UKMTO number.
+
+    UKMTO revises a report by posting it again under a new id with the same number; its feed then holds only
+    the new one. Of reports sharing a number within REISSUE_WINDOW_DAYS, keep the one still in the feed (the
+    latest posted if several are), never a withdrawn 'remove' placeholder. The ids dropped go into
+    state["superseded"] so they are not added again, and an alert already sent for one carries over to the
+    report that replaced it. Returns {dropped id: kept id}."""
+    by_n = {}
+    for inc in store.values():
+        if inc.get("n") is not None:
+            by_n.setdefault(inc["n"], []).append(inc)
+    groups = []
+    for incs in by_n.values():
+        incs.sort(key=lambda i: parse_iso(i.get("created") or i.get("date")) or datetime.min.replace(tzinfo=timezone.utc))
+        for inc in incs:
+            t = parse_iso(inc.get("created") or inc.get("date"))
+            prev = groups[-1][-1] if groups and groups[-1][-1]["n"] == inc["n"] else None
+            pt = parse_iso(prev.get("created") or prev.get("date")) if prev else None
+            if prev and t and pt and t - pt <= timedelta(days=REISSUE_WINDOW_DAYS):
+                groups[-1].append(inc)
+            else:
+                groups.append([inc])
+    dropped = {}
+    for group in groups:
+        if len(group) == 1 and not withdrawn(group[0]):
+            continue
+        live = [i for i in group if not withdrawn(i)]
+        keep = max(live, key=lambda i: (i["id"] in in_feed, i.get("created") or "")) if live else None
+        for inc in group:
+            if inc is not keep:
+                dropped[inc["id"]] = keep["id"] if keep else None
+    alerted = set(state.get("alerted", []))
+    for old_id, keep_id in dropped.items():
+        del store[old_id]
+        (MAPS / f"{old_id}.png").unlink(missing_ok=True)
+        if keep_id and old_id in alerted:
+            alerted.add(keep_id)
+        alerted.discard(old_id)
+    if dropped:
+        state["alerted"] = sorted(alerted)
+        state["superseded"] = dict(sorted({**state.get("superseded", {}), **dropped}.items()))
+    return dropped
+
+
 def merge(fetched):
     store = {i["id"]: i for i in load(INCIDENTS, [])}
     state = load(STATE, {"alerted": []})
+    superseded = state.get("superseded", {})
     new, updated = [], []
     for item in fetched["items"]:
         item = {k: item.get(k) for k in FIELDS}
-        if not item["id"]:
+        if not item["id"] or item["id"] in superseded:
             continue
         old = store.get(item["id"])
         if old is None:
@@ -200,9 +254,13 @@ def merge(fetched):
                 old.update(diff)
                 old["lastUpdated"] = fetched.get("fetchedAt")
                 updated.append(item["id"])
-    changed = bool(new or updated)
     # UKMTO's site only shows what is in its feed, so only those incidents get a link to it.
     in_feed = sorted(i["id"] for i in fetched["items"] if i.get("id"))
+    dropped = drop_reissued(store, set(in_feed), state)
+    replaced = set(dropped.values())  # a report that replaced one already stored is an update, not news
+    new = [i for i in new if i in store and i not in replaced]
+    updated = [i for i in updated if i in store] + [i for i in replaced if i in store and i not in updated]
+    changed = bool(new or updated or dropped)
     feed_moved = state.get("inFeed") != in_feed
     state["inFeed"] = in_feed
     if changed:
@@ -215,7 +273,7 @@ def merge(fetched):
     else:
         ensure_maps(list(store.values()))
     too_old = [i for i in new if is_hormuz(store[i]) and not recent(store[i])]
-    return {"new": new, "updated": updated, "changed": changed, "too_old_to_alert": too_old,
+    return {"new": new, "updated": updated, "dropped_reissued": dropped, "changed": changed, "too_old_to_alert": too_old,
             "pending_alerts": pending()}
 
 
@@ -504,6 +562,7 @@ def main(argv):
         result = merge(fetch_feed())
         sent = send_alerts(result["pending_alerts"])
         print(json.dumps({"new": len(result["new"]), "updated": len(result["updated"]),
+                          "dropped_reissued": len(result["dropped_reissued"]),
                           "old_hormuz_reports_not_emailed": len(result["too_old_to_alert"]),
                           "pending_alerts": len(result["pending_alerts"]), "emails_sent": sent}))
     elif cmd == "merge" and len(argv) == 3:

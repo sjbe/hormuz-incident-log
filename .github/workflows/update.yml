@@ -2,7 +2,10 @@ name: Check UKMTO feed
 
 on:
   schedule:
-    - cron: "*/15 * * * *"   # GitHub may start scheduled runs a few minutes late
+    # GitHub's own timer is best-effort: it often skips most of these runs. An outside cron service calls
+    # workflow_dispatch every 15 minutes as the main trigger (see README); this schedule is the backup.
+    # Off the top of the hour, when GitHub's scheduler is busiest.
+    - cron: "4,19,34,49 * * * *"
   workflow_dispatch:
     inputs:
       check_email:
