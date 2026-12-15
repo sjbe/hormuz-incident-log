@@ -3016,5 +3016,57 @@
   "lon": 56.5,
   "text": "UKMTO has received a time-late report of an incident in the Strait of Hormuz. A verified source has reported a Tanker was involved in a maritime security incident whilst transiting the Strait of Hormuz inbound. There are no reports of injury to the tankers crew, and no environmental impact has been reported.",
   "firstSeen": "2026-12-14T14:09:15Z"
+ },
+ {
+  "id": "586fc0bb-636a-465f-ae99-a1971441bf84",
+  "n": 243,
+  "type": "Attack",
+  "place": "Strait of Hormuz",
+  "vessel": "Dhow",
+  "date": "2026-12-14T15:52:00Z",
+  "created": "2026-12-14T15:55:08Z",
+  "lat": 26.367,
+  "lon": 56.283,
+  "text": "UKMTO has received a time-late report of an incident near Khasab, Oman. A verified source has reported a motor sailing vessel (dhow) has been involved in a maritime security incident in the Strait of Hormuz. Of the vessels crew, 3 are injured and receiving treatment while 2 crew members are still missing. There is no environmental impact report at this time.",
+  "firstSeen": "2026-12-15T11:28:53Z"
+ },
+ {
+  "id": "84478cc4-662b-4d93-885a-3fe0ffb1d848",
+  "n": 244,
+  "type": "Attack",
+  "place": "Strait of Hormuz",
+  "vessel": "Tanker",
+  "date": "2026-12-14T17:07:00Z",
+  "created": "2026-12-14T23:32:43Z",
+  "lat": 26.433,
+  "lon": 56.45,
+  "text": "UKMTO has received a verified report of an incident within the Strait of Hormuz. A transiting tanker has reported being struck by an unknown projectile. All crew are accounted for and no significant damage reported, environmental impact is unknown at present time. The tanker remained under its own power and continued its voyage.",
+  "firstSeen": "2026-12-15T11:28:53Z"
+ },
+ {
+  "id": "62cee383-b0bd-4245-99da-75e93cff597c",
+  "n": 245,
+  "type": "Attack",
+  "place": "Strait of Hormuz",
+  "vessel": "Tanker",
+  "date": "2026-12-15T08:34:00Z",
+  "created": "2026-12-15T08:37:31Z",
+  "lat": 26.25,
+  "lon": 56.55,
+  "text": "UKMTO has received a report of an incident 11NM west of Khasab, Oman within the Strait of Hormuz. The Company Security Officer of an outbound LNG Tanker has reported being struck by an unknown projectile resulting in a fire to the engine room. All crew are safe and accounted for. Damage assessment and environmental impact are unknown at present time.",
+  "firstSeen": "2026-12-15T11:28:53Z"
+ },
+ {
+  "id": "0f2a6aef-de55-4992-8457-de30fc5cdc60",
+  "n": 246,
+  "type": "Suspicious Activity",
+  "place": "Gulf of Aden",
+  "vessel": "Other",
+  "date": "2026-12-15T09:44:00Z",
+  "created": "2026-12-15T09:46:58Z",
+  "lat": 14.333,
+  "lon": 52.75,
+  "text": "UKMTO has received a report of an incident 98NM south of Nishtun, Yemen. A bulk carrier transiting westbound in the IRTC was approached by an unknown small craft. The Master and crew have mustered in the citadel. Authorities have been informed.",
+  "firstSeen": "2026-12-15T11:28:53Z"
  }
 ]
