@@ -45,15 +45,16 @@ MAPS = SITE / "maps"
 TEMPLATE = ROOT / "template.html"
 
 API = "https://sccd.royalnavy.mod.uk/api/ukmto/all"
-SOURCE = "https://www.ukmto.org/recent-incidents"
-FIELDS = ["id", "n", "type", "place", "vessel", "date", "created", "lat", "lon", "text"]
+SOURCE = "https://www.ukmto.org/maritime-security-alerts"
+FIELDS = ["id", "n", "type", "place", "vessel", "date", "created", "lat", "lon", "text", "pdf"]
 DIGEST_AT = 5  # this many pending alerts or more go out as one digest email
 ALERT_MAX_AGE_DAYS = float(os.environ.get("ALERT_MAX_AGE_DAYS") or 3)  # older reports are logged, not emailed
 
 
 def report_url(inc):
-    """UKMTO's own page for the incident: the recent-incidents map, opened on this report."""
-    return f"{SOURCE}#{inc['id']}"
+    """UKMTO's own PDF of this report (each update has its own), or UKMTO's list of alerts if there is none.
+    UKMTO's site has no link that opens a single alert, so the PDF is the closest."""
+    return inc.get("pdf") or SOURCE
 
 
 # ---------- storage ----------
@@ -84,6 +85,11 @@ def clean_text(t):
     return re.sub(r"\s+", " ", t).strip()
 
 
+def pdf_url(u):
+    u = (u or "").strip()
+    return u if u.startswith("https://www.ukmto.org/") else None
+
+
 def fetch_feed():
     req = urllib.request.Request(API, headers={"User-Agent": "hormuz-incident-log/1.0", "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=60) as r:
@@ -99,7 +105,8 @@ def fetch_feed():
         items.append({"id": x.get("sitecoreId"), "n": x.get("incidentNumber"), "type": x.get("incidentTypeName"),
                       "place": x.get("place"), "vessel": (x.get("vesselType") or "").strip(),
                       "date": x.get("utcDateOfIncident"), "created": x.get("utcDateCreated"),
-                      "lat": lat, "lon": lon, "text": clean_text(x.get("otherDetails"))})
+                      "lat": lat, "lon": lon, "text": clean_text(x.get("otherDetails")),
+                      "pdf": pdf_url(x.get("pdf"))})
     return {"fetchedAt": now_iso(), "total": len(raw), "items": items}
 
 
@@ -344,7 +351,7 @@ def incident_block(i):
         f"Location: {i['where']}" + (f" ({i['lat']}, {i['lon']})" if i.get("lat") is not None else ""),
         f"UKMTO number: #{i['n']}",
         f"Posted by UKMTO: {fmt_dt(i['created'])}",
-        f"On UKMTO's site: {report_url(i)}",
+        f"UKMTO's report (PDF): {report_url(i)}" if i.get("pdf") else f"UKMTO's alerts: {SOURCE}",
     ]
     if i.get("updates"):
         lines.insert(0, f"This updates UKMTO's earlier report #{i['n']}, posted {fmt_dt(i['updates'])}.")
@@ -433,7 +440,7 @@ def incident_html(i, cid):
 <tr><td style="padding:12px 24px 20px">
   <div style="font-size:12px;color:#5b6b78;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">UKMTO report</div>
   <div style="font-size:14px;line-height:1.55;color:#14202b;background:#f3f5f7;border-left:3px solid #c9d3db;padding:12px 14px;border-radius:0 6px 6px 0">{e(i['text'] or 'No details given.')}</div>
-  <a href="{e(report_url(i))}" style="display:inline-block;margin-top:8px;font-size:13px;color:#0f4c6e">See this report on UKMTO's site</a>
+  <a href="{e(report_url(i))}" style="display:inline-block;margin-top:8px;font-size:13px;color:#0f4c6e">{"UKMTO's report (PDF)" if i.get("pdf") else "UKMTO's list of alerts"}</a>
 </td></tr>"""
 
 
@@ -516,7 +523,8 @@ def build():
     gone = withdrawn_ids({i["id"]: i for i in raw}, in_feed)
     store = [enrich(i) for i in raw if i["id"] not in gone]
     for i in store:
-        i["link"] = report_url(i) if i["id"] in in_feed else None
+        i["link"] = i.get("pdf")
+        i["inFeed"] = i["id"] in in_feed
     SITE.mkdir(parents=True, exist_ok=True)
     ensure_maps(store)
     with CSV_OUT.open("w", newline="") as f:
@@ -530,7 +538,7 @@ def build():
                         i["link"] or ""])
     payload = {
         "incidents": [{k: i.get(k) for k in ["id", "n", "type", "method", "vessel", "where", "place", "date",
-                                              "created", "reportDate", "lat", "lon", "hormuz", "text", "link"]}
+                                              "created", "reportDate", "lat", "lon", "hormuz", "text", "link", "inFeed"]}
                       | {"map": (MAPS / f"{i['id']}.png").exists()} for i in store],
         "lastChange": state.get("lastChange"),
     }

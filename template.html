@@ -128,7 +128,7 @@ footer a { color: var(--accent); }
 
   <footer>
     <div id="fresh"></div>
-    <div>Dates and times are UTC, as given by UKMTO. "What happened" is a short label taken from the wording of each UKMTO report. Click a row for the full report, or "UKMTO report" to see it on UKMTO's own site.</div>
+    <div>Dates and times are UTC, as given by UKMTO. "What happened" is a short label taken from the wording of each UKMTO report. Click a row for the full report, or "UKMTO report" to open UKMTO's own PDF of it.</div>
     <div><a href="incidents.csv">Download all incidents as CSV</a></div>
   </footer>
 </div>
@@ -218,7 +218,7 @@ footer a { color: var(--accent); }
       }
       if (i.link) {
         var rl = el('a', 'src', 'UKMTO report ↗'); rl.href = i.link; rl.target = '_blank'; rl.rel = 'noopener';
-        rl.title = 'Open this report on UKMTO\'s site';
+        rl.title = 'Open UKMTO\'s PDF of this report';
         rl.addEventListener('click', function (e) { e.stopPropagation(); });
         rl.addEventListener('keydown', function (e) { e.stopPropagation(); });
         what.appendChild(rl);
@@ -246,7 +246,7 @@ footer a { color: var(--accent); }
         if (typeof i.lat === 'number' && typeof i.lon === 'number') c += ' · ' + dms(i.lat, 'N', 'S', 2) + ' ' + dms(i.lon, 'E', 'W', 3);
         if (i.created) c += ' · reported ' + fmtStamp(i.created);
         txt.appendChild(el('p', 'coords', c));
-        if (!i.link) txt.appendChild(el('p', 'coords', 'This report has aged out of UKMTO\'s feed. The text above is the report as UKMTO published it.'));
+        if (!i.inFeed) txt.appendChild(el('p', 'coords', 'This report has aged out of UKMTO\'s feed. The text above is the report as UKMTO published it.'));
         row.appendChild(det);
       }
       function toggle() { state.open[i.id] = !state.open[i.id]; renderLog(); var r = document.querySelector('[data-id="' + i.id + '"]'); if (r) r.focus(); }

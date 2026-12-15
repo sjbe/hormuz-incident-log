@@ -45,7 +45,7 @@ PAGE = "https://sjbe.github.io/hormuz-incident-log/"
 CONF = Path.home() / ".config" / "hormuz-poller"
 # The fields build.py stores: a change in any of them is worth a workflow run.
 KEYS = ["sitecoreId", "incidentNumber", "incidentTypeName", "place", "vesselType", "utcDateOfIncident",
-        "utcDateCreated", "locationLatitude", "locationLongitude", "otherDetails"]
+        "utcDateCreated", "locationLatitude", "locationLongitude", "otherDetails", "pdf"]
 CHECK_EVERY_MINUTES = 55  # cron runs every 5, so this means about once an hour
 LATE_MINUTES = 30
 FEED_DOWN_MINUTES = 60
