@@ -26,6 +26,19 @@
   "firstSeen": "2026-12-09T15:32:33Z"
  },
  {
+  "id": "985f2910-bc72-4e4e-b022-2c23c5daed50",
+  "n": 2,
+  "type": "Suspicious Activity",
+  "place": "Bab el Mandeb",
+  "vessel": "Merchant",
+  "date": "2026-02-17T10:16:00Z",
+  "created": "2026-02-17T15:17:06Z",
+  "lat": 12.3,
+  "lon": 43.85,
+  "text": "remove",
+  "firstSeen": "2026-12-15T15:49:05Z"
+ },
+ {
   "id": "15df3b1d-511f-4a51-a091-982a78c69012",
   "n": 3,
   "type": "Advisory",
@@ -3029,6 +3042,19 @@
   "lon": 56.55,
   "text": "UKMTO has received a report of an incident 11NM west of Khasab, Oman within the Strait of Hormuz. The Company Security Officer of an outbound LNG Tanker has reported being struck by an unknown projectile resulting in a fire to the engine room. All crew are safe and accounted for. Damage assessment and environmental impact are unknown at present time.",
   "firstSeen": "2026-12-15T11:28:53Z"
+ },
+ {
+  "id": "0f2a6aef-de55-4992-8457-de30fc5cdc60",
+  "n": 246,
+  "type": "Suspicious Activity",
+  "place": "Gulf of Aden",
+  "vessel": "Other",
+  "date": "2026-12-15T09:44:00Z",
+  "created": "2026-12-15T09:46:58Z",
+  "lat": 14.333,
+  "lon": 52.75,
+  "text": "UKMTO has received a report of an incident 98NM south of Nishtun, Yemen. A bulk carrier transiting westbound in the IRTC was approached by an unknown small craft. The Master and crew have mustered in the citadel. Authorities have been informed.",
+  "firstSeen": "2026-12-15T15:49:05Z"
  },
  {
   "id": "fc724050-aff8-4ca3-8bab-b5e9e31c9817",

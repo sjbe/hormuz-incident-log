@@ -125,7 +125,7 @@
   "ffcea350-6769-433f-ba40-ba836078a74a",
   "ffe5ed42-0f2c-4224-8d94-c503a68ee665"
  ],
- "lastChange": "2026-12-15T15:20:13Z",
+ "lastChange": "2026-12-15T15:49:05Z",
  "lastCheck": "2026-12-02T17:51:52.602Z",
  "inFeed": [
   "0077459b-d614-43e7-aa9e-0b8828ea2ad9",
@@ -365,10 +365,5 @@
   "ff64365a-a734-437e-ba67-4c5fa2f767db",
   "ffcea350-6769-433f-ba40-ba836078a74a",
   "ffe5ed42-0f2c-4224-8d94-c503a68ee665"
- ],
- "superseded": {
-  "0f2a6aef-de55-4992-8457-de30fc5cdc60": "0239b046-3096-4c32-b875-4bb3b4cb6af7",
-  "985f2910-bc72-4e4e-b022-2c23c5daed50": "75c38561-84e6-47ef-aebd-e0ec604d879b",
-  "cf2261fe-f3bc-44c0-bbd8-d738def8e454": "f0b6467f-fee7-4406-8814-60073202e15b"
- }
+ ]
 }
