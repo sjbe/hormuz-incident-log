@@ -26,19 +26,6 @@
   "firstSeen": "2026-12-09T15:32:33Z"
  },
  {
-  "id": "985f2910-bc72-4e4e-b022-2c23c5daed50",
-  "n": 2,
-  "type": "Suspicious Activity",
-  "place": "Bab el Mandeb",
-  "vessel": "Merchant",
-  "date": "2026-02-17T10:16:00Z",
-  "created": "2026-02-17T15:17:06Z",
-  "lat": 12.3,
-  "lon": 43.85,
-  "text": "remove",
-  "firstSeen": "2026-12-09T15:32:33Z"
- },
- {
   "id": "15df3b1d-511f-4a51-a091-982a78c69012",
   "n": 3,
   "type": "Advisory",
@@ -2953,19 +2940,6 @@
   "firstSeen": "2026-12-08T17:01:47Z"
  },
  {
-  "id": "cf2261fe-f3bc-44c0-bbd8-d738def8e454",
-  "n": 239,
-  "type": "Attack",
-  "place": "Gulf of Aden",
-  "vessel": "Tanker",
-  "date": "2026-12-11T07:30:00Z",
-  "created": "2026-12-11T09:40:46Z",
-  "lat": 11.933,
-  "lon": 44.483,
-  "text": "UKMTO has received a report from the CSO that a Tanker was approached by one small skiff with 5 persons onboard whilst transiting the Gulf of Aden 60NM south west of Aden. The small skiff fired several shots towards the Tanker and the Armed Security Team were deployed and returned fired resulting in the skiff departing the scene. Military authorities in the area are responding to the incident and providing assistance. The CSO of the vessel has reported that the crew and vessel are safe.",
-  "firstSeen": "2026-12-11T11:42:46Z"
- },
- {
   "id": "f0b6467f-fee7-4406-8814-60073202e15b",
   "n": 239,
   "type": "Attack",
@@ -3068,5 +3042,18 @@
   "lon": 52.75,
   "text": "UKMTO has received a report of an incident 98NM south of Nishtun, Yemen. A bulk carrier transiting westbound in the IRTC was approached by an unknown small craft. The Master and crew have mustered in the citadel. Authorities have been informed.",
   "firstSeen": "2026-12-15T11:28:53Z"
+ },
+ {
+  "id": "fc724050-aff8-4ca3-8bab-b5e9e31c9817",
+  "n": 247,
+  "type": "Attack",
+  "place": "Strait of Hormuz",
+  "vessel": "Other",
+  "date": "2026-12-15T12:16:00Z",
+  "created": "2026-12-15T12:18:49Z",
+  "lat": 26.417,
+  "lon": 56.483,
+  "text": "UKMTO has received a time-late report 17NM northeast of Khasab, Oman. An outbound bulk carrier was struck by an unknown projectile whilst completing an outbound transit. The status of the crew is unconfirmed and no environmental impact has been reported.",
+  "firstSeen": "2026-12-15T14:52:14Z"
  }
 ]

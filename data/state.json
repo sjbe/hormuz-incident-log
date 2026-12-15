@@ -120,11 +120,12 @@
   "f5d6ce0c-c771-42b1-9a68-a3a60920da22",
   "f93b1388-67ce-4cf3-a478-815311a1eb3d",
   "f96b0691-31a7-4292-bf53-2839f4298831",
+  "fc724050-aff8-4ca3-8bab-b5e9e31c9817",
   "ff64365a-a734-437e-ba67-4c5fa2f767db",
   "ffcea350-6769-433f-ba40-ba836078a74a",
   "ffe5ed42-0f2c-4224-8d94-c503a68ee665"
  ],
- "lastChange": "2026-12-15T11:28:53Z",
+ "lastChange": "2026-12-15T14:52:14Z",
  "lastCheck": "2026-12-02T17:51:52.602Z",
  "inFeed": [
   "0077459b-d614-43e7-aa9e-0b8828ea2ad9",
@@ -357,10 +358,15 @@
   "f93b1388-67ce-4cf3-a478-815311a1eb3d",
   "f96b0691-31a7-4292-bf53-2839f4298831",
   "fae0af84-bd4a-4a4d-86d0-cb7166ef4691",
+  "fc724050-aff8-4ca3-8bab-b5e9e31c9817",
   "fc9fcbbf-5a58-4bd1-a6c5-b094826a6383",
   "fe4fad4f-596e-44cc-861d-e7d5dea719bf",
   "ff64365a-a734-437e-ba67-4c5fa2f767db",
   "ffcea350-6769-433f-ba40-ba836078a74a",
   "ffe5ed42-0f2c-4224-8d94-c503a68ee665"
- ]
+ ],
+ "superseded": {
+  "985f2910-bc72-4e4e-b022-2c23c5daed50": "75c38561-84e6-47ef-aebd-e0ec604d879b",
+  "cf2261fe-f3bc-44c0-bbd8-d738def8e454": "f0b6467f-fee7-4406-8814-60073202e15b"
+ }
 }
