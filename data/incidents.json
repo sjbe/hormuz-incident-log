@@ -3081,5 +3081,18 @@
   "lon": 52.75,
   "text": "Military authorities in the region have confirmed that 4 unauthorised persons have been observed on the vessel, as well as a skiff equipped with boarding equipment. Therefore, this incident has been reclassified as an Illegal Boarding. Authorities have been informed.",
   "firstSeen": "2026-12-15T15:20:13Z"
+ },
+ {
+  "id": "be5e9a98-25fd-474c-93e5-cef75cbc87ea",
+  "n": 246,
+  "type": "Illegal Boarding",
+  "place": "Gulf of Aden",
+  "vessel": "Other",
+  "date": "2026-12-15T16:06:00Z",
+  "created": "2026-12-15T16:08:53Z",
+  "lat": 14.333,
+  "lon": 52.75,
+  "text": "Update 002 UKMTO can confirm that the Master and crew have regained control of the vessel and there are no longer any unauthorised persons onboard, however considerable damage has been caused to the bridge of the vessel. Authorities continue to investigate. Vessels in the Gulf of Aden are advised to remain vigilant during their transit, adapt all BMP-MS measures and report any suspicious activity to UKMTO.",
+  "firstSeen": "2026-12-15T16:10:12Z"
  }
 ]
