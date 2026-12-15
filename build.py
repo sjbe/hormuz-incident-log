@@ -182,64 +182,34 @@ def enrich(inc):
 REISSUE_WINDOW_DAYS = 30  # UKMTO numbers restart every year, so a repeated number only counts within this window
 
 
-def withdrawn(inc):
-    """UKMTO blanks a report it withdraws down to the word 'remove'."""
-    return (inc.get("text") or "").strip().lower() == "remove"
+def same_report(a, b):
+    """Whether b reissues report a: same UKMTO number, posted within REISSUE_WINDOW_DAYS."""
+    ta, tb = parse_iso(a.get("created")), parse_iso(b.get("created"))
+    return (a["id"] != b["id"] and a.get("n") is not None and a.get("n") == b.get("n") and ta and tb
+            and abs(tb - ta) <= timedelta(days=REISSUE_WINDOW_DAYS))
 
 
-def drop_reissued(store, in_feed, state):
-    """Keep one report per UKMTO number.
-
-    UKMTO revises a report by posting it again under a new id with the same number; its feed then holds only
-    the new one. Of reports sharing a number within REISSUE_WINDOW_DAYS, keep the one still in the feed (the
-    latest posted if several are), never a withdrawn 'remove' placeholder. The ids dropped go into
-    state["superseded"] so they are not added again, and an alert already sent for one carries over to the
-    report that replaced it. Returns {dropped id: kept id}."""
-    by_n = {}
-    for inc in store.values():
-        if inc.get("n") is not None:
-            by_n.setdefault(inc["n"], []).append(inc)
-    groups = []
-    for incs in by_n.values():
-        incs.sort(key=lambda i: parse_iso(i.get("created") or i.get("date")) or datetime.min.replace(tzinfo=timezone.utc))
-        for inc in incs:
-            t = parse_iso(inc.get("created") or inc.get("date"))
-            prev = groups[-1][-1] if groups and groups[-1][-1]["n"] == inc["n"] else None
-            pt = parse_iso(prev.get("created") or prev.get("date")) if prev else None
-            if prev and t and pt and t - pt <= timedelta(days=REISSUE_WINDOW_DAYS):
-                groups[-1].append(inc)
-            else:
-                groups.append([inc])
-    dropped = {}
-    for group in groups:
-        if len(group) == 1 and not withdrawn(group[0]):
-            continue
-        live = [i for i in group if not withdrawn(i)]
-        keep = max(live, key=lambda i: (i["id"] in in_feed, i.get("created") or "")) if live else None
-        for inc in group:
-            if inc is not keep:
-                dropped[inc["id"]] = keep["id"] if keep else None
-    alerted = set(state.get("alerted", []))
-    for old_id, keep_id in dropped.items():
-        del store[old_id]
-        (MAPS / f"{old_id}.png").unlink(missing_ok=True)
-        if keep_id and old_id in alerted:
-            alerted.add(keep_id)
-        alerted.discard(old_id)
-    if dropped:
-        state["alerted"] = sorted(alerted)
-        state["superseded"] = dict(sorted({**state.get("superseded", {}), **dropped}.items()))
-    return dropped
+def withdrawn_ids(store, in_feed):
+    """Reports to leave off the page so that it matches UKMTO's own list: those that left the feed while
+    reports older than them are still in it (UKMTO withdrew or replaced them). Reports older than everything
+    in the feed have aged out of it and stay on the page as history. Nothing is deleted from the data bank,
+    so a report that comes back into the feed comes back onto the page."""
+    feed_times = [t for t in (parse_iso(i.get("created")) for i in store.values() if i["id"] in in_feed) if t]
+    if not feed_times:
+        return set()
+    oldest = min(feed_times)
+    return {i["id"] for i in store.values()
+            if i["id"] not in in_feed and (parse_iso(i.get("created")) or oldest) >= oldest}
 
 
 def merge(fetched):
     store = {i["id"]: i for i in load(INCIDENTS, [])}
     state = load(STATE, {"alerted": []})
-    superseded = state.get("superseded", {})
+    state.pop("superseded", None)  # an earlier version dropped reissued reports; UKMTO lists both
     new, updated = [], []
     for item in fetched["items"]:
         item = {k: item.get(k) for k in FIELDS}
-        if not item["id"] or item["id"] in superseded:
+        if not item["id"]:
             continue
         old = store.get(item["id"])
         if old is None:
@@ -256,11 +226,14 @@ def merge(fetched):
                 updated.append(item["id"])
     # UKMTO's site only shows what is in its feed, so only those incidents get a link to it.
     in_feed = sorted(i["id"] for i in fetched["items"] if i.get("id"))
-    dropped = drop_reissued(store, set(in_feed), state)
-    replaced = set(dropped.values())  # a report that replaced one already stored is an update, not news
-    new = [i for i in new if i in store and i not in replaced]
-    updated = [i for i in updated if i in store] + [i for i in replaced if i in store and i not in updated]
-    changed = bool(new or updated or dropped)
+    # A reissue of an emailed report with the same text is not news; one with new text is emailed as an update.
+    alerted = set(state.get("alerted", []))
+    repeats = [i for i in new if is_hormuz(store[i]) and any(
+        o["id"] in alerted and same_report(o, store[i]) and o.get("text") == store[i].get("text")
+        for o in store.values())]
+    if repeats:
+        state["alerted"] = sorted(alerted | set(repeats))
+    changed = bool(new or updated or repeats)
     feed_moved = state.get("inFeed") != in_feed
     state["inFeed"] = in_feed
     if changed:
@@ -273,7 +246,7 @@ def merge(fetched):
     else:
         ensure_maps(list(store.values()))
     too_old = [i for i in new if is_hormuz(store[i]) and not recent(store[i])]
-    return {"new": new, "updated": updated, "dropped_reissued": dropped, "changed": changed, "too_old_to_alert": too_old,
+    return {"new": new, "updated": updated, "repeats_not_emailed": repeats, "changed": changed, "too_old_to_alert": too_old,
             "pending_alerts": pending()}
 
 
@@ -319,7 +292,11 @@ def recent(inc, now=None):
 def pending(now=None):
     """Hormuz incidents not yet emailed and posted recently enough to be news."""
     alerted = set(load(STATE, {"alerted": []})["alerted"])
-    rows = [enrich(i) for i in load(INCIDENTS, []) if is_hormuz(i) and i["id"] not in alerted and recent(i, now)]
+    store = load(INCIDENTS, [])
+    rows = [enrich(i) for i in store if is_hormuz(i) and i["id"] not in alerted and recent(i, now)]
+    for r in rows:
+        earlier = [o for o in store if same_report(o, r) and (o.get("created") or "") < (r.get("created") or "")]
+        r["updates"] = max((o.get("created") for o in earlier), default=None)
     return sorted(rows, key=lambda i: i["date"] or "")
 
 
@@ -369,6 +346,8 @@ def incident_block(i):
         f"Posted by UKMTO: {fmt_dt(i['created'])}",
         f"On UKMTO's site: {report_url(i)}",
     ]
+    if i.get("updates"):
+        lines.insert(0, f"This updates UKMTO's earlier report #{i['n']}, posted {fmt_dt(i['updates'])}.")
     if i.get("reportDate"):
         lines.append(f"Note: the report text gives the incident date as {fmt_dt(i['reportDate'])}.")
     lines += ["", "UKMTO report:", i["text"] or "(no text)"]
@@ -379,8 +358,12 @@ def compose(batch):
     links = f"\n\nFull log: {page_url()}\nSource: {SOURCE}\n"
     if len(batch) == 1:
         i = batch[0]
-        subject = f"UKMTO: new Strait of Hormuz incident - {i['type']} (#{i['n']}), {fmt_dt(i['date'], False)}"
-        body = "UKMTO has listed a new incident in the Strait of Hormuz.\n\n" + incident_block(i) + links
+        if i.get("updates"):
+            subject = f"UKMTO: update to Strait of Hormuz incident #{i['n']} - {i['type']}, {fmt_dt(i['date'], False)}"
+            body = "UKMTO has updated a report on an incident in the Strait of Hormuz.\n\n" + incident_block(i) + links
+        else:
+            subject = f"UKMTO: new Strait of Hormuz incident - {i['type']} (#{i['n']}), {fmt_dt(i['date'], False)}"
+            body = "UKMTO has listed a new incident in the Strait of Hormuz.\n\n" + incident_block(i) + links
     else:
         subject = f"UKMTO: {len(batch)} new Strait of Hormuz incidents"
         body = (f"UKMTO has listed {len(batch)} new incidents in the Strait of Hormuz, newest first.\n\n"
@@ -428,6 +411,8 @@ def incident_html(i, cid):
     fg, bg = pill_colors(i["type"])
     rows = [("Location", i["where"] if i["where"] and i["where"] != i["place"] else ""), ("Position", position(i)),
             ("Vessel", i["vessel"] or "not stated"), ("Posted by UKMTO", fmt_dt(i["created"]))]
+    if i.get("updates"):
+        rows.insert(0, ("Update", f"This updates UKMTO's earlier report #{i['n']}, posted {fmt_dt(i['updates'])}."))
     if i.get("reportDate"):
         rows.append(("Note", f"The report text gives the incident date as {fmt_dt(i['reportDate'])}."))
     facts = "".join(
@@ -525,9 +510,11 @@ SKELETON_HEAD = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-
 
 
 def build():
-    store = [enrich(i) for i in load(INCIDENTS, [])]
+    raw = load(INCIDENTS, [])
     state = load(STATE, {})
-    in_feed = set(state["inFeed"]) if "inFeed" in state else {i["id"] for i in store}
+    in_feed = set(state["inFeed"]) if "inFeed" in state else {i["id"] for i in raw}
+    gone = withdrawn_ids({i["id"]: i for i in raw}, in_feed)
+    store = [enrich(i) for i in raw if i["id"] not in gone]
     for i in store:
         i["link"] = report_url(i) if i["id"] in in_feed else None
     SITE.mkdir(parents=True, exist_ok=True)
@@ -562,7 +549,7 @@ def main(argv):
         result = merge(fetch_feed())
         sent = send_alerts(result["pending_alerts"])
         print(json.dumps({"new": len(result["new"]), "updated": len(result["updated"]),
-                          "dropped_reissued": len(result["dropped_reissued"]),
+                          "repeats_not_emailed": len(result["repeats_not_emailed"]),
                           "old_hormuz_reports_not_emailed": len(result["too_old_to_alert"]),
                           "pending_alerts": len(result["pending_alerts"]), "emails_sent": sent}))
     elif cmd == "merge" and len(argv) == 3:

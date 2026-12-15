@@ -10,14 +10,20 @@ Once an hour it also checks the whole system and reports to the "Pi check-in" wo
 which emails any problem to OPS_ALERT_TO. GitHub in turn notices if these check-ins stop (ops.py).
 The hourly checks:
   - the Pi has been unable to read UKMTO's feed for over FEED_DOWN_MINUTES
-  - a report has been in UKMTO's feed for over LATE_MINUTES but is not in the published log
+  - the public page does not list exactly the reports in UKMTO's feed, LATE_MINUTES after the feed last changed
+    (older reports that have aged out of the feed may stay on the page as history)
   - a Strait of Hormuz report has been in the log for over LATE_MINUTES without being emailed
   - the latest update workflow run failed
   - this Pi's GitHub token expires within TOKEN_WARN_DAYS
 A problem is emailed when it first appears, again every REPEAT_HOURS while it lasts, and once when it clears.
 
+It also pings an independent watchdog (healthchecks.io) on every run, with "/fail" while a problem is open.
+If the pings stop because the Pi, its connection or this script has died, or a problem is reported, the
+watchdog emails directly, without going through GitHub or the alerts Gmail account.
+
 Files, in ~/.config/hormuz-poller/:
   token        a fine-grained GitHub token for this repository only, with Actions: read and write
+  healthcheck_url  the watchdog's ping URL (optional)
   state.json   what this script remembers between runs (written by it)
 Prints only when it starts a workflow or something fails, so the cron log stays small.
   python3 poll.py            normal run (cron)
@@ -25,6 +31,7 @@ Prints only when it starts a workflow or something fails, so the cron log stays 
 """
 import hashlib
 import json
+import re
 import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -34,6 +41,7 @@ FEED = "https://sccd.royalnavy.mod.uk/api/ukmto/all"
 REPO = "sjbe/hormuz-incident-log"
 API = f"https://api.github.com/repos/{REPO}"
 RAW = f"https://raw.githubusercontent.com/{REPO}/main"
+PAGE = "https://sjbe.github.io/hormuz-incident-log/"
 CONF = Path.home() / ".config" / "hormuz-poller"
 # The fields build.py stores: a change in any of them is worth a workflow run.
 KEYS = ["sitecoreId", "incidentNumber", "incidentTypeName", "place", "vesselType", "utcDateOfIncident",
@@ -105,6 +113,17 @@ def save_state(state):
 
 # ---------- the checks ----------
 
+def page_incidents():
+    """The incidents embedded in the public page, as its visitors get them."""
+    req = urllib.request.Request(PAGE, headers={"User-Agent": "hormuz-incident-log/1.0", "Cache-Control": "no-cache"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        html = r.read().decode("utf-8")
+    m = re.search(r'<script type="application/json" id="data">(.*?)</script>', html, re.S)
+    if not m:
+        raise ValueError("no incident data found in the page")
+    return json.loads(m.group(1))["incidents"]
+
+
 def is_hormuz(inc):
     return "hormuz" in (inc.get("place") or "").lower() or "strait of hormuz" in (inc.get("text") or "").lower()
 
@@ -121,21 +140,35 @@ def find_problems(state, token, t):
         problems["feed"] = (f"The Pi has not been able to read UKMTO's feed since {down:%d %b %H:%M} UTC. "
                             f"Last error: {state.get('feedError')}")
     late = t - timedelta(minutes=LATE_MINUTES)
+    settled = (parse(state.get("feedChangedAt")) or t) < late
+    feed_ids, oldest = set(state.get("firstSeen", {})), parse(state.get("feedOldest"))
+    if settled and feed_ids and oldest:
+        try:
+            page = page_incidents()
+        except Exception as e:  # noqa: BLE001
+            problems["page"] = f"The Pi could not read the public page ({PAGE}): {e}"
+        else:
+            shown = {i["id"]: i for i in page}
+            missing = sorted(feed_ids - set(shown))
+            extra = sorted(i for i, inc in shown.items()
+                           if i not in feed_ids and (parse(inc.get("created")) or t) >= oldest)
+            if missing or extra:
+                parts = []
+                if missing:
+                    parts.append(f"{len(missing)} report(s) in UKMTO's feed are not on the page (UKMTO ids: "
+                                 + ", ".join(missing[:10]) + ")")
+                if extra:
+                    parts.append(f"{len(extra)} report(s) on the page are no longer in UKMTO's feed: "
+                                 + ", ".join(label(shown[i]) for i in extra[:10]))
+                problems["mismatch"] = ("The public page does not match UKMTO's feed, which last changed "
+                                        f"{state.get('feedChangedAt')}. " + "; ".join(parts) + ". The update "
+                                        "workflow may not be running, saving or publishing.")
     try:
         log_items, _ = get(f"{RAW}/data/incidents.json")
         log_state, _ = get(f"{RAW}/data/state.json")
     except Exception as e:  # noqa: BLE001
         problems["published"] = f"The Pi could not read the published log from GitHub: {e}"
     else:
-        logged = {i["id"] for i in log_items}
-        superseded = set(log_state.get("superseded", {}))
-        first_seen = state.get("firstSeen", {})
-        missing = [i for i, seen in first_seen.items()
-                   if i not in logged and i not in superseded and parse(seen) < late]
-        if missing:
-            problems["missing"] = (f"{len(missing)} report(s) have been in UKMTO's feed for over {LATE_MINUTES} "
-                                   "minutes but are not in the published log, so the update workflow is not "
-                                   "running or not saving. UKMTO ids: " + ", ".join(sorted(missing)[:10]))
         alerted = set(log_state.get("alerted", []))
         recent = t - timedelta(days=ALERT_MAX_AGE_DAYS)
         unsent = [i for i in log_items
@@ -204,6 +237,8 @@ def poll(state, t):
     state.pop("feedError", None)
     seen = state.get("firstSeen", {})
     state["firstSeen"] = {x["sitecoreId"]: seen.get(x["sitecoreId"], iso(t)) for x in feed if x.get("sitecoreId")}
+    times = [p for p in (parse(x.get("utcDateCreated")) for x in feed) if p]
+    state["feedOldest"] = iso(min(times)) if times else None
     rows = sorted(json.dumps([x.get(k) for k in KEYS], ensure_ascii=False) for x in feed)
     return hashlib.sha256("\n".join(rows).encode()).hexdigest(), len(feed)
 
@@ -222,10 +257,12 @@ def main(argv):
         return 1
     status = 0
     result = poll(state, t)
+    state.setdefault("feedChangedAt", iso(t))  # first run: start the page check LATE_MINUTES from now
     if result and result[0] != state.get("fingerprint"):
         try:
             dispatch("update.yml", token)
             state["fingerprint"] = result[0]
+            state["feedChangedAt"] = iso(t)
             log(f"feed changed ({result[1]} reports); started the update workflow")
         except Exception as e:  # noqa: BLE001 - fingerprint not saved, so the next run tries again
             log(f"could not start the update workflow: {e}")
@@ -237,8 +274,26 @@ def main(argv):
         except Exception as e:  # noqa: BLE001 - GitHub notices the missing check-in and emails
             log(f"could not check in with GitHub: {e}")
             status = 1
+    ping_watchdog(state)
     save_state(state)
     return status
+
+
+def ping_watchdog(state):
+    """Tell the independent watchdog this run happened, and whether a problem is open."""
+    url_file = CONF / "healthcheck_url"
+    if not url_file.exists():
+        return
+    url, problems = url_file.read_text().strip(), state.get("problems") or {}
+    if state.get("feedErrorSince"):
+        problems = {**problems, "feed-now": f"Feed error since {state['feedErrorSince']}: {state.get('feedError')}"}
+    try:
+        req = urllib.request.Request(url.rstrip("/") + ("/fail" if state.get("problems") else ""),
+                                     data="\n\n".join(problems.values()).encode()[:10000] or b"OK",
+                                     headers={"User-Agent": "hormuz-incident-log-pi"})
+        urllib.request.urlopen(req, timeout=15).close()
+    except Exception as e:  # noqa: BLE001 - the watchdog itself notices the missing ping
+        log(f"could not ping the watchdog: {e}")
 
 
 if __name__ == "__main__":

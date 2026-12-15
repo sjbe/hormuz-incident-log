@@ -111,15 +111,15 @@ footer a { color: var(--accent); }
   <header>
     <div class="eyebrow">UKMTO incident tracker</div>
     <h1>Hormuz Incident Log</h1>
-    <p class="lede">Every maritime security incident UKMTO has reported in the Strait of Hormuz, newest first. Collected from the <a href="https://www.ukmto.org/recent-incidents" target="_blank" rel="noopener">UKMTO recent incidents feed</a>, which only keeps the latest ~80 reports, so this log keeps the ones that drop off.</p>
+    <p class="lede">Every maritime security alert UKMTO has issued, newest first, matching UKMTO's own <a href="https://www.ukmto.org/maritime-security-alerts" target="_blank" rel="noopener">list of maritime security alerts</a>, including updates it issues under the same number. Reports that age out of UKMTO's feed stay here. Use "Strait of Hormuz" to see only the Strait.</p>
   </header>
 
   <section class="stats" id="stats" aria-label="Summary"></section>
 
   <section class="controls" aria-label="Filters">
     <div class="seg" role="group" aria-label="Area">
-      <button type="button" id="area-hormuz" data-area="hormuz" aria-pressed="true">Strait of Hormuz</button>
-      <button type="button" id="area-all" data-area="all" aria-pressed="false">All UKMTO regions</button>
+      <button type="button" id="area-all" data-area="all" aria-pressed="true">All UKMTO regions</button>
+      <button type="button" id="area-hormuz" data-area="hormuz" aria-pressed="false">Strait of Hormuz</button>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Incident type"></div>
   </section>
@@ -139,9 +139,10 @@ footer a { color: var(--accent); }
   var raw = null;
   try { raw = JSON.parse(document.getElementById('data').textContent); } catch (e) {}
   var all = (raw && raw.incidents) || [];
-  all.sort(function (a, b) { return (b.date || '').localeCompare(a.date || '') || (b.n || 0) - (a.n || 0); });
+  all.sort(function (a, b) { return (b.date || '').localeCompare(a.date || '') || (b.n || 0) - (a.n || 0) || (b.created || '').localeCompare(a.created || ''); });
 
-  var state = { area: location.hash === '#all' ? 'all' : 'hormuz', type: null, open: {} };
+  function areaFromHash() { return location.hash === '#hormuz' ? 'hormuz' : 'all'; }
+  var state = { area: areaFromHash(), type: null, open: {} };
   var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var MONTHS_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
@@ -245,7 +246,7 @@ footer a { color: var(--accent); }
         if (typeof i.lat === 'number' && typeof i.lon === 'number') c += ' · ' + dms(i.lat, 'N', 'S', 2) + ' ' + dms(i.lon, 'E', 'W', 3);
         if (i.created) c += ' · reported ' + fmtStamp(i.created);
         txt.appendChild(el('p', 'coords', c));
-        if (!i.link) txt.appendChild(el('p', 'coords', 'This report has dropped off UKMTO\'s site, which only shows its latest ~80. The text above is the report as UKMTO published it.'));
+        if (!i.link) txt.appendChild(el('p', 'coords', 'This report has aged out of UKMTO\'s feed. The text above is the report as UKMTO published it.'));
         row.appendChild(det);
       }
       function toggle() { state.open[i.id] = !state.open[i.id]; renderLog(); var r = document.querySelector('[data-id="' + i.id + '"]'); if (r) r.focus(); }
@@ -264,15 +265,15 @@ footer a { color: var(--accent); }
   document.querySelectorAll('[data-area]').forEach(function (b) {
     b.addEventListener('click', function () {
       state.area = b.dataset.area;
-      try { history.replaceState(null, '', state.area === 'all' ? '#all' : location.pathname + location.search); } catch (e) {}
+      try { history.replaceState(null, '', state.area === 'hormuz' ? '#hormuz' : location.pathname + location.search); } catch (e) {}
       render();
     });
   });
-  window.addEventListener('hashchange', function () { state.area = location.hash === '#all' ? 'all' : 'hormuz'; render(); });
+  window.addEventListener('hashchange', function () { state.area = areaFromHash(); render(); });
 
   var fresh = document.getElementById('fresh');
   fresh.textContent = raw && raw.lastChange
-    ? 'Last new or updated UKMTO report picked up ' + fmtStamp(raw.lastChange) + '. The feed is checked about every 15 minutes.'
+    ? 'Last new or updated UKMTO report picked up ' + fmtStamp(raw.lastChange) + '. The feed is checked every 5 minutes.'
     : 'The UKMTO feed is checked about every 15 minutes.';
   render();
 })();
