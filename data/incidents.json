@@ -3031,19 +3031,6 @@
   "firstSeen": "2026-12-15T11:28:53Z"
  },
  {
-  "id": "0f2a6aef-de55-4992-8457-de30fc5cdc60",
-  "n": 246,
-  "type": "Suspicious Activity",
-  "place": "Gulf of Aden",
-  "vessel": "Other",
-  "date": "2026-12-15T09:44:00Z",
-  "created": "2026-12-15T09:46:58Z",
-  "lat": 14.333,
-  "lon": 52.75,
-  "text": "UKMTO has received a report of an incident 98NM south of Nishtun, Yemen. A bulk carrier transiting westbound in the IRTC was approached by an unknown small craft. The Master and crew have mustered in the citadel. Authorities have been informed.",
-  "firstSeen": "2026-12-15T11:28:53Z"
- },
- {
   "id": "fc724050-aff8-4ca3-8bab-b5e9e31c9817",
   "n": 247,
   "type": "Attack",
@@ -3055,5 +3042,18 @@
   "lon": 56.483,
   "text": "UKMTO has received a time-late report 17NM northeast of Khasab, Oman. An outbound bulk carrier was struck by an unknown projectile whilst completing an outbound transit. The status of the crew is unconfirmed and no environmental impact has been reported.",
   "firstSeen": "2026-12-15T14:52:14Z"
+ },
+ {
+  "id": "0239b046-3096-4c32-b875-4bb3b4cb6af7",
+  "n": 246,
+  "type": "Illegal Boarding",
+  "place": "Gulf of Aden",
+  "vessel": "Other",
+  "date": "2026-12-15T15:08:00Z",
+  "created": "2026-12-15T15:14:42Z",
+  "lat": 14.333,
+  "lon": 52.75,
+  "text": "Military authorities in the region have confirmed that 4 unauthorised persons have been observed on the vessel, as well as a skiff equipped with boarding equipment. Therefore, this incident has been reclassified as an Illegal Boarding. Authorities have been informed.",
+  "firstSeen": "2026-12-15T15:20:13Z"
  }
 ]
