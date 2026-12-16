@@ -3582,5 +3582,19 @@
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261216-ukmto_warning_248_26-1.pdf?rev=c83dd6f856234a1f8f9a69aed9786dc9",
   "firstSeen": "2026-12-16T13:10:13Z",
   "lastUpdated": "2026-12-16T13:35:11Z"
+ },
+ {
+  "id": "cd950a6d-70e2-4119-9958-ba18bf888771",
+  "n": 249,
+  "type": "Suspicious Activity",
+  "place": "Gulf of Oman",
+  "vessel": "Other",
+  "date": "2026-12-16T15:28:00Z",
+  "created": "2026-12-16T15:33:07Z",
+  "lat": 25.15,
+  "lon": 56.567,
+  "text": "UKMTO has received multiple reports from verified sources of an incident within the Fujairah anchorage, United Arab Emirates. Vessels have reported debris from unknown projectiles falling onto their deck, causing minor damage.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261216-ukmto_warning_249_26.pdf?rev=536a5da6931e462f8098d23ae8efd4c2",
+  "firstSeen": "2026-12-16T15:35:12Z"
  }
 ]
