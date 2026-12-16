@@ -3570,7 +3570,7 @@
  },
  {
   "id": "ec691e99-b95c-416c-ae06-d785953f6a19",
-  "n": 28082035,
+  "n": 248,
   "type": "Attack",
   "place": "Northern Arabian Gulf",
   "vessel": "Tanker",
@@ -3580,6 +3580,7 @@
   "lon": 5.039,
   "text": "UKMTO has received a report of an incident 96NM east of Ras Al Khafji, Saudi Arabia. The Company Security Officer for a Tanker has reported being struck by an unknown projectile on the port quarter which has started a fire in the engine room.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261216-ukmto_warning_248_26-1.pdf?rev=c83dd6f856234a1f8f9a69aed9786dc9",
-  "firstSeen": "2026-12-16T13:10:13Z"
+  "firstSeen": "2026-12-16T13:10:13Z",
+  "lastUpdated": "2026-12-16T13:35:11Z"
  }
 ]
