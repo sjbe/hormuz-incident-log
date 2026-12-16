@@ -12,7 +12,7 @@ The hourly checks:
   - the Pi has been unable to read UKMTO's feed for over FEED_DOWN_MINUTES
   - the public page does not list exactly the reports in UKMTO's feed, LATE_MINUTES after the feed last changed
     (older reports that have aged out of the feed may stay on the page as history)
-  - a Strait of Hormuz report has been in the log for over LATE_MINUTES without being emailed
+  - a report from the alert area (Hormuz, the Gulf, the Gulf of Oman) has been in the log for over LATE_MINUTES without being emailed
   - the latest update workflow run failed
   - this Pi's GitHub token expires within TOKEN_WARN_DAYS
 A problem is emailed when it first appears, again every REPEAT_HOURS while it lasts, and once when it clears.
@@ -124,8 +124,13 @@ def page_incidents():
     return json.loads(m.group(1))["incidents"]
 
 
-def is_hormuz(inc):
-    return "hormuz" in (inc.get("place") or "").lower() or "strait of hormuz" in (inc.get("text") or "").lower()
+ALERT_AREAS = ("strait of hormuz", "arabian gulf", "persian gulf", "gulf of oman")  # as in build.py
+
+
+def in_alert_area(inc):
+    place = (inc.get("place") or "").lower()
+    return ("hormuz" in place or "strait of hormuz" in (inc.get("text") or "").lower()
+            or any(a in place for a in ALERT_AREAS))
 
 
 def label(inc):
@@ -172,10 +177,10 @@ def find_problems(state, token, t):
         alerted = set(log_state.get("alerted", []))
         recent = t - timedelta(days=ALERT_MAX_AGE_DAYS)
         unsent = [i for i in log_items
-                  if is_hormuz(i) and i["id"] not in alerted and (parse(i.get("created")) or t) >= recent
+                  if in_alert_area(i) and i["id"] not in alerted and (parse(i.get("created")) or t) >= recent
                   and (parse(i.get("firstSeen")) or t) < late]
         if unsent:
-            problems["unsent"] = (f"{len(unsent)} Strait of Hormuz report(s) are in the log but have not been "
+            problems["unsent"] = (f"{len(unsent)} report(s) from the alert area are in the log but have not been "
                                   "emailed after " + f"{LATE_MINUTES} minutes: " + ", ".join(map(label, unsent)) +
                                   ". Check the email settings (SMTP_USER, SMTP_PASSWORD, ALERT_TO) and the latest "
                                   "update run.")

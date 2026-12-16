@@ -2,8 +2,8 @@
 """Problem alerts for the Hormuz incident log itself, sent to OPS_ALERT_TO (never to the incident list).
 
 The Pi and GitHub watch each other:
-  - The Pi (pi/poll.py) checks every hour that the published log matches UKMTO's feed, that Strait of Hormuz
-    reports were emailed and that the update workflow is not failing. It reports by starting the "Pi check-in"
+  - The Pi (pi/poll.py) checks every hour that the published log matches UKMTO's feed, that reports from the
+    alert area were emailed and that the update workflow is not failing. It reports by starting the "Pi check-in"
     workflow (health.yml), which runs `ops.py email` when there is a problem.
   - Each update run on GitHub runs `ops.py check-pi`, which emails when the Pi has not checked in for
     PI_SILENT_HOURS (the Pi is off, offline, or its token has expired).

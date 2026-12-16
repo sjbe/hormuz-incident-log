@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Hormuz incident log: pull the UKMTO incident feed into a data bank, rebuild the
-public page, and email alerts for new Strait of Hormuz incidents.
+public page, and email alerts for new incidents in the Strait of Hormuz, the Arabian (Persian) Gulf
+and the Gulf of Oman (ALERT_AREAS).
 
 Usage:
   python3 build.py update            fetch the feed, merge, rebuild the page, send pending alerts
   python3 build.py merge <file.json> merge a saved fetch instead of fetching (for testing)
   python3 build.py build             rebuild the page and CSV from the data bank
   python3 build.py ack <id> [...]    mark incidents as already emailed
-  python3 build.py ack-all           mark every stored Hormuz incident as emailed
+  python3 build.py ack-all           mark every stored incident in the alert area as emailed
 
 Email settings come from environment variables (GitHub repository secrets):
   SMTP_USER, SMTP_PASSWORD   Gmail address and app password used to send (a dedicated alerts account)
@@ -126,6 +127,23 @@ def is_hormuz(inc):
     return "hormuz" in (inc.get("place") or "").lower() or "strait of hormuz" in (inc.get("text") or "").lower()
 
 
+# Alerts cover the Strait and the waters on either side of it. UKMTO's place names for these include
+# "Strait of Hormuz", "Gulf of Oman", "Persian Gulf" and "Northern/Central/Southern Arabian Gulf".
+ALERT_AREAS = ("strait of hormuz", "arabian gulf", "persian gulf", "gulf of oman")
+ALERT_AREA_NAME = "the Strait of Hormuz, the Gulf and the Gulf of Oman"
+
+
+def in_alert_area(inc):
+    place = (inc.get("place") or "").lower()
+    return is_hormuz(inc) or any(a in place for a in ALERT_AREAS)
+
+
+def area_name(inc):
+    """The incident's area as it reads in an email: "the Gulf of Oman", "the Northern Arabian Gulf"."""
+    place = (inc.get("place") or "").strip()
+    return "the " + place if any(a in place.lower() for a in ALERT_AREAS) else "the Strait of Hormuz"
+
+
 METHODS = [
     (r"hijack|in command of the vessel", "Hijacked"),
     (r"attempted boarding|attempt(ed)? to board", "Attempted boarding"),
@@ -235,7 +253,7 @@ def merge(fetched):
     in_feed = sorted(i["id"] for i in fetched["items"] if i.get("id"))
     # A reissue of an emailed report with the same text is not news; one with new text is emailed as an update.
     alerted = set(state.get("alerted", []))
-    repeats = [i for i in new if is_hormuz(store[i]) and any(
+    repeats = [i for i in new if in_alert_area(store[i]) and any(
         o["id"] in alerted and same_report(o, store[i]) and o.get("text") == store[i].get("text")
         for o in store.values())]
     if repeats:
@@ -252,7 +270,7 @@ def merge(fetched):
         build()
     else:
         ensure_maps(list(store.values()))
-    too_old = [i for i in new if is_hormuz(store[i]) and not recent(store[i])]
+    too_old = [i for i in new if in_alert_area(store[i]) and not recent(store[i])]
     return {"new": new, "updated": updated, "repeats_not_emailed": repeats, "changed": changed, "too_old_to_alert": too_old,
             "pending_alerts": pending()}
 
@@ -297,10 +315,10 @@ def recent(inc, now=None):
 
 
 def pending(now=None):
-    """Hormuz incidents not yet emailed and posted recently enough to be news."""
+    """Incidents in the alert area not yet emailed and posted recently enough to be news."""
     alerted = set(load(STATE, {"alerted": []})["alerted"])
     store = load(INCIDENTS, [])
-    rows = [enrich(i) for i in store if is_hormuz(i) and i["id"] not in alerted and recent(i, now)]
+    rows = [enrich(i) for i in store if in_alert_area(i) and i["id"] not in alerted and recent(i, now)]
     for r in rows:
         earlier = [o for o in store if same_report(o, r) and (o.get("created") or "") < (r.get("created") or "")]
         r["updates"] = max((o.get("created") for o in earlier), default=None)
@@ -312,7 +330,7 @@ def ack(ids=None):
     state = load(STATE, {"alerted": []})
     known = {i["id"] for i in store}
     if ids is None:
-        ids = [i["id"] for i in store if is_hormuz(i)]
+        ids = [i["id"] for i in store if in_alert_area(i)]
     unknown = [i for i in ids if i not in known]
     if unknown:
         raise SystemExit(f"unknown incident ids: {unknown}")
@@ -366,14 +384,15 @@ def compose(batch):
     if len(batch) == 1:
         i = batch[0]
         if i.get("updates"):
-            subject = f"UKMTO: update to Strait of Hormuz incident #{i['n']} - {i['type']}, {fmt_dt(i['date'], False)}"
-            body = "UKMTO has updated a report on an incident in the Strait of Hormuz.\n\n" + incident_block(i) + links
+            subject = (f"UKMTO: update to incident #{i['n']} in {area_name(i)} - {i['type']}, "
+                       f"{fmt_dt(i['date'], False)}")
+            body = f"UKMTO has updated a report on an incident in {area_name(i)}.\n\n" + incident_block(i) + links
         else:
-            subject = f"UKMTO: new Strait of Hormuz incident - {i['type']} (#{i['n']}), {fmt_dt(i['date'], False)}"
-            body = "UKMTO has listed a new incident in the Strait of Hormuz.\n\n" + incident_block(i) + links
+            subject = f"UKMTO: new incident in {area_name(i)} - {i['type']} (#{i['n']}), {fmt_dt(i['date'], False)}"
+            body = f"UKMTO has listed a new incident in {area_name(i)}.\n\n" + incident_block(i) + links
     else:
-        subject = f"UKMTO: {len(batch)} new Strait of Hormuz incidents"
-        body = (f"UKMTO has listed {len(batch)} new incidents in the Strait of Hormuz, newest first.\n\n"
+        subject = f"UKMTO: {len(batch)} new incidents in {ALERT_AREA_NAME}"
+        body = (f"UKMTO has listed {len(batch)} new incidents in {ALERT_AREA_NAME}, newest first.\n\n"
                 + "\n\n----------\n\n".join(incident_block(i) for i in reversed(batch)) + links)
     return subject, body
 
@@ -451,14 +470,14 @@ def compose_html(batch, cids, intro):
     return f"""<!doctype html><html><body style="margin:0;padding:0;background:#eef2f5">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eef2f5"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:8px;overflow:hidden;font-family:Helvetica,Arial,sans-serif">
-<tr><td style="background:#14202b;padding:14px 24px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ffffff">UKMTO alert &middot; Strait of Hormuz</td></tr>
+<tr><td style="background:#14202b;padding:14px 24px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ffffff">UKMTO alert &middot; {e(area_name(batch[0])[4:] if len(batch) == 1 else "Hormuz, the Gulf and the Gulf of Oman")}</td></tr>
 {f'<tr><td style="padding:18px 24px 0;font-size:14px;color:#14202b;background:#fdf1d8">{e(intro)}<div style="height:14px"></div></td></tr>' if intro else ''}
 {blocks}
 <tr><td style="padding:4px 24px 26px">
   <a href="{e(page_url())}" style="display:inline-block;background:#0f4c6e;color:#ffffff;text-decoration:none;font-size:14px;font-weight:bold;padding:10px 16px;border-radius:6px">Open the incident log</a>
   <a href="{SOURCE}" style="display:inline-block;color:#0f4c6e;font-size:14px;padding:10px 12px">UKMTO source</a>
 </td></tr>
-<tr><td style="padding:14px 24px;background:#f3f5f7;font-size:12px;line-height:1.5;color:#5b6b78">Sent automatically by the Hormuz Incident Log when UKMTO lists a new incident in the Strait of Hormuz. Times are UTC. Map: Natural Earth.</td></tr>
+<tr><td style="padding:14px 24px;background:#f3f5f7;font-size:12px;line-height:1.5;color:#5b6b78">Sent automatically by the Hormuz Incident Log when UKMTO lists a new incident in the Strait of Hormuz, the Gulf or the Gulf of Oman. Times are UTC. Map: Natural Earth.</td></tr>
 </table></td></tr></table></body></html>"""
 
 
@@ -558,7 +577,7 @@ def main(argv):
         sent = send_alerts(result["pending_alerts"])
         print(json.dumps({"new": len(result["new"]), "updated": len(result["updated"]),
                           "repeats_not_emailed": len(result["repeats_not_emailed"]),
-                          "old_hormuz_reports_not_emailed": len(result["too_old_to_alert"]),
+                          "old_reports_not_emailed": len(result["too_old_to_alert"]),
                           "pending_alerts": len(result["pending_alerts"]), "emails_sent": sent}))
     elif cmd == "merge" and len(argv) == 3:
         print(json.dumps(merge(read_fetch(argv[2])), ensure_ascii=False))
@@ -574,8 +593,8 @@ def main(argv):
         with smtplib.SMTP_SSL(host, port, timeout=60) as smtp:
             smtp.login(user, password)
         print(f"Email login OK. Alerts go to {len(os.environ.get('ALERT_TO', '').split(','))} recipient(s).")
-    elif cmd in ("send-test", "preview-email"):  # sample alert from the latest Hormuz incident
-        latest = max((enrich(i) for i in load(INCIDENTS, []) if is_hormuz(i)), key=lambda i: i["date"] or "")
+    elif cmd in ("send-test", "preview-email"):  # sample alert from the latest incident in the alert area
+        latest = max((enrich(i) for i in load(INCIDENTS, []) if in_alert_area(i)), key=lambda i: i["date"] or "")
         if cmd == "preview-email":  # write the email to a file instead of sending: preview-email <out.eml>
             Path(argv[2]).write_bytes(bytes(build_message([latest], "test@example.com", "alerts@example.com", True)))
             return
