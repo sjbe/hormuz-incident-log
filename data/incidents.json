@@ -3611,5 +3611,19 @@
   "pdf": null,
   "firstSeen": "2026-12-16T17:00:13Z",
   "lastUpdated": "2026-12-16T17:05:13Z"
+ },
+ {
+  "id": "4f3c8212-1019-4f60-bd21-3be683f8e6f8",
+  "n": 250,
+  "type": "Attack",
+  "place": "Gulf of Aden",
+  "vessel": "Tanker",
+  "date": "2026-12-16T17:13:00Z",
+  "created": "2026-12-16T17:16:19Z",
+  "lat": 11.8,
+  "lon": 43.667,
+  "text": "UKMTO has received a report from a verified source confirming an attack on a tanker 33NM northeast off the coast of Djibouti. The vessel reportedly sustained a strike from an unknown projectile causing major damage, resulting in multiple casualties and the tanker being sunk.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261216-ukmto_warning_250_26.pdf?rev=2747ea4b9f3c4dffb044d600c3658fb9",
+  "firstSeen": "2026-12-16T17:20:24Z"
  }
 ]
