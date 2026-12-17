@@ -3667,5 +3667,19 @@
   "text": "UKMTO has received a time-late report of an incident south of Basra, Iraq. A verified source has confirmed a tanker was struck by an unknown projectile. The crew have been reported as safe and accounted for, however the status of the vessel is unconfirmed. No environmental impact has been reported.",
   "pdf": null,
   "firstSeen": "2026-12-17T08:35:13Z"
+ },
+ {
+  "id": "093ed649-95f3-43f0-8577-6113a895cbcb",
+  "n": 253,
+  "type": "Attack",
+  "place": "Northern Arabian Gulf",
+  "vessel": "Tanker",
+  "date": "2026-12-17T08:35:00Z",
+  "created": "2026-12-17T08:38:21Z",
+  "lat": 29.65,
+  "lon": 48.733,
+  "text": "UKMTO has received a time-late report of an incident south of Basra, Iraq. A verified source has confirmed a tanker was struck by an unknown projectile. The crew have been reported as safe and accounted for, however the status of the vessel is unconfirmed. No environmental impact has been reported.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261217-ukmto_warning_253.pdf?rev=be4d8b0a23dc46519fdaf439b26ab97f",
+  "firstSeen": "2026-12-17T08:40:12Z"
  }
 ]
