@@ -3639,5 +3639,19 @@
   "text": "UKMTO has received a time-late report of an incident near the port of Basra. A verified source has reported a Tanker was struck by unknown projectile. The status of the crew is unconfirmed and there has been no reported environmental impact.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261216-ukmto_warning_251_26.pdf?rev=e5a9b18270ea4b66b804ab70a46872b5",
   "firstSeen": "2026-12-16T20:00:14Z"
+ },
+ {
+  "id": "39f846e3-bab8-47c6-adcd-65199bd426bb",
+  "n": 252,
+  "type": "Attack",
+  "place": "Strait of Hormuz",
+  "vessel": "Tanker",
+  "date": "2026-12-17T05:12:00Z",
+  "created": "2026-12-17T05:17:41Z",
+  "lat": 26.633,
+  "lon": 56.467,
+  "text": "UKMTO has received a report of an incident within the Strait of Hormuz. The Master has reported that the Tanker was struck by unknown projectile whilst transiting outbound through the Strait of Hormuz. All crew are safe and accounted for, there is no report of environmental impact.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261217-ukmto_warning_252_26.pdf?rev=76e5609a14c44a7491c25737c233cb86",
+  "firstSeen": "2026-12-17T05:20:20Z"
  }
 ]
