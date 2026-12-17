@@ -3709,5 +3709,19 @@
   "text": "UKMTO has received multiple reports from verified sources of an incident within the Fujairah anchorage, United Arab Emirates. Vessels have reported debris from unknown projectiles falling onto their deck, causing minor damage.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261216-ukmto_warning_249_26-update-001.pdf?rev=8867ea1bbb6a4c498e201c9ba21881ef",
   "firstSeen": "2026-12-17T17:00:19Z"
+ },
+ {
+  "id": "6f3d64e5-e6b6-48a4-97e6-03ce21fcd0a2",
+  "n": 250,
+  "type": "Attack",
+  "place": "Gulf of Aden",
+  "vessel": "Tanker",
+  "date": "2026-12-17T20:06:00Z",
+  "created": "2026-12-17T20:12:38Z",
+  "lat": 11.8,
+  "lon": 43.667,
+  "text": "UPDATE 001: UKMTO has been informed the Tanker has not sunk. The vessel remains on fire and 4 crew members reported as missing.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261216-ukmto_warning_250_26-update-001.pdf?rev=775bf45e11814d329cb6dc5154eed10c",
+  "firstSeen": "2026-12-17T20:15:10Z"
  }
 ]
