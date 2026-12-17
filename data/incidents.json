@@ -3695,5 +3695,19 @@
   "text": "UKMTO has received a report of an incident within the Strait of Hormuz. The Master of a Tanker has reported being struck by an unknown projectile on the starboard side. No environmental impact reported.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261217-ukmto_warning_254_26.pdf?rev=c63eab27a71a4e03b1e083fa1f8b377b",
   "firstSeen": "2026-12-17T11:15:13Z"
+ },
+ {
+  "id": "9b832677-04d3-458c-b91e-2cb9421e22d5",
+  "n": 249,
+  "type": "Attack",
+  "place": "Gulf of Oman",
+  "vessel": "Other",
+  "date": "2026-12-17T16:54:00Z",
+  "created": "2026-12-17T16:57:56Z",
+  "lat": 25.15,
+  "lon": 56.567,
+  "text": "UKMTO has received multiple reports from verified sources of an incident within the Fujairah anchorage, United Arab Emirates. Vessels have reported debris from unknown projectiles falling onto their deck, causing minor damage.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261216-ukmto_warning_249_26-update-001.pdf?rev=8867ea1bbb6a4c498e201c9ba21881ef",
+  "firstSeen": "2026-12-17T17:00:19Z"
  }
 ]
