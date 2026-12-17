@@ -3653,5 +3653,19 @@
   "text": "UKMTO has received a report of an incident within the Strait of Hormuz. The Master has reported that the Tanker was struck by unknown projectile whilst transiting outbound through the Strait of Hormuz. All crew are safe and accounted for, there is no report of environmental impact.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261217-ukmto_warning_252_26.pdf?rev=76e5609a14c44a7491c25737c233cb86",
   "firstSeen": "2026-12-17T05:20:20Z"
+ },
+ {
+  "id": "01d1e1b1-7543-4376-8266-39ae291d1c94",
+  "n": 28082035,
+  "type": "Attack",
+  "place": "Northern Arabian Gulf",
+  "vessel": "Tanker",
+  "date": "2026-12-17T08:29:00Z",
+  "created": "2026-12-17T08:30:44Z",
+  "lat": 29.65,
+  "lon": 48.733,
+  "text": "UKMTO has received a time-late report of an incident south of Basra, Iraq. A verified source has confirmed a tanker was struck by an unknown projectile. The crew have been reported as safe and accounted for, however the status of the vessel is unconfirmed. No environmental impact has been reported.",
+  "pdf": null,
+  "firstSeen": "2026-12-17T08:35:13Z"
  }
 ]
