@@ -3737,5 +3737,19 @@
   "text": "UKMTO has received a report of an incident 22.5NM south of Al Faw, Iraq. A third-party has reported a distress call from a tanker stating that they have been struck by an unknown projectile causing damage to the vessel. No casualties are reported at this time.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/07-20261220ukmtowarning255.pdf?rev=64e16d58a3e343a6bf4a7ede890e1564",
   "firstSeen": "2026-12-20T13:45:15Z"
+ },
+ {
+  "id": "eee6ec6d-acad-4971-ba3d-23d13f03ef6d",
+  "n": 256,
+  "type": "Attack",
+  "place": "Strait of Hormuz",
+  "vessel": "Cargo",
+  "date": "2026-12-20T21:45:00Z",
+  "created": "2026-12-20T23:20:46Z",
+  "lat": 26.462,
+  "lon": 56.383,
+  "text": "UKMTO WARNING-256-26 - ATTACK UKMTO has received a report of an incident within the Strait of Hormuz. The Master of a bulk carrier reports being struck by an unknown projectile on the starboard quarter, which has started a fire.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261220-ukmto_warning_256_26.pdf?rev=d1d6c42b42654412b996afbd59dccdc5",
+  "firstSeen": "2026-12-20T23:25:26Z"
  }
 ]
