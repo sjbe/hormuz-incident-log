@@ -3723,5 +3723,19 @@
   "text": "UPDATE 001: UKMTO has been informed the Tanker has not sunk. The vessel remains on fire and 4 crew members reported as missing.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261216-ukmto_warning_250_26-update-001.pdf?rev=775bf45e11814d329cb6dc5154eed10c",
   "firstSeen": "2026-12-17T20:15:10Z"
+ },
+ {
+  "id": "b1f6cd5b-1d74-4510-8be0-5930f2907df4",
+  "n": 255,
+  "type": "Attack",
+  "place": "Northern Arabian Gulf",
+  "vessel": "Tanker",
+  "date": "2026-12-20T11:50:00Z",
+  "created": "2026-12-20T13:39:46Z",
+  "lat": 29.6,
+  "lon": 48.75,
+  "text": "UKMTO has received a report of an incident 22.5NM south of Al Faw, Iraq. A third-party has reported a distress call from a tanker stating that they have been struck by an unknown projectile causing damage to the vessel. No casualties are reported at this time.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/07-20261220ukmtowarning255.pdf?rev=64e16d58a3e343a6bf4a7ede890e1564",
+  "firstSeen": "2026-12-20T13:45:15Z"
  }
 ]
