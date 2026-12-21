@@ -3754,7 +3754,7 @@
  },
  {
   "id": "d7bf1f76-893b-48da-a2a3-91cb46833e9f",
-  "n": 28082036,
+  "n": 257,
   "type": "Attack",
   "place": "Strait of Hormuz",
   "vessel": "Tanker",
@@ -3764,6 +3764,7 @@
   "lon": 56.267,
   "text": "UKMTO has received a report of an incident within the Strait of Hormuz. The Master of a Tanker reports being struck by an unknown projectile on the bow, causing a fire that has been extinguished. There are no reported casualties or environmental impact.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261220-ukmto_warning_257_26.pdf?rev=f9bd697800f349a78efbe7553f440ad7",
-  "firstSeen": "2026-12-21T00:40:26Z"
+  "firstSeen": "2026-12-21T00:40:26Z",
+  "lastUpdated": "2026-12-21T00:45:17Z"
  }
 ]
