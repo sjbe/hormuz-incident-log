@@ -3840,6 +3840,20 @@
   "firstSeen": "2026-12-22T11:20:18Z"
  },
  {
+  "id": "8f876344-d0e3-41ae-80d3-3d201e0febd1",
+  "n": 264,
+  "type": "Attack",
+  "place": "Northern Arabian Gulf",
+  "vessel": "Tanker",
+  "date": "2026-12-22T09:36:00Z",
+  "created": "2026-12-22T21:44:45Z",
+  "lat": 29.583,
+  "lon": 48.733,
+  "text": "UKMTO has received a time-late report that a tanker has been struck by an unknown projectile, on the starboard side, in the vicinity of Basrah Oil Terminal, Iraq. There have been no reported casualties. No environmental impact at time of report.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261222-ukmto_warning_264-26.pdf?rev=edb870c8ebe343e3b8c5d3d32fa6876b",
+  "firstSeen": "2026-12-22T21:50:15Z"
+ },
+ {
   "id": "f105c142-bb7e-4bb0-9f13-43231f331b9f",
   "n": 263,
   "type": "Advisory",
