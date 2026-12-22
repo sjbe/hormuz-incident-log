@@ -3768,6 +3768,20 @@
   "lastUpdated": "2026-12-21T00:45:17Z"
  },
  {
+  "id": "61747889-5225-4b26-b896-167fb8bea568",
+  "n": 259,
+  "type": "Attack",
+  "place": "Northern Arabian Gulf",
+  "vessel": "Tanker",
+  "date": "2026-12-21T09:45:00Z",
+  "created": "2026-12-22T06:03:33Z",
+  "lat": 21.15,
+  "lon": 48.933,
+  "text": "UKMTO has received a time-late report of an incident 32NM southeast of Al Faw, Iraq. The Master of a Tanker has reported being struck on the starboard side by two unknown projectiles. No casualties have been reported. No environmental impact at time of report.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261222-ukmto_warning_259-26.pdf?rev=02caa43ba7014195bf324a20ccc578e0",
+  "firstSeen": "2026-12-22T06:05:15Z"
+ },
+ {
   "id": "91df3430-d43c-478d-a47f-0b96bfdca531",
   "n": 258,
   "type": "Attack",
