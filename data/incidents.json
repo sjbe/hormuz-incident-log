@@ -3824,5 +3824,19 @@
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261222-ukmto_warning-261-26.pdf?rev=d96519a898974333b4d1cc6831828d77",
   "firstSeen": "2026-12-22T09:00:17Z",
   "lastUpdated": "2026-12-22T09:05:16Z"
+ },
+ {
+  "id": "1cbea1f8-0e6b-4620-a396-c630f41baeda",
+  "n": 262,
+  "type": "Attack",
+  "place": "Gulf of Oman",
+  "vessel": "Cargo",
+  "date": "2026-12-22T06:31:00Z",
+  "created": "2026-12-22T11:16:11Z",
+  "lat": 25.317,
+  "lon": 56.533,
+  "text": "UKMTO has received a report of an incident 10NM east of Khor Fakkan, UAE. The Master of a cargo ship has reported being struck by an unknown projectile. All crew are safe and accounted for and no environmental impact has been reported.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261222-ukmto_warning_262-26.pdf?rev=d9c2adb715f741ef88943355ad76243e",
+  "firstSeen": "2026-12-22T11:20:18Z"
  }
 ]
