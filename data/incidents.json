@@ -3809,5 +3809,19 @@
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261221-ukmto_warning_258-26.pdf?rev=17a590ac3ed44781817bdccaaa9bbfa9",
   "firstSeen": "2026-12-21T11:45:15Z",
   "lastUpdated": "2026-12-21T14:14:16Z"
+ },
+ {
+  "id": "313fa1f4-13e7-4527-ae53-3b5a616dc0d9",
+  "n": 28082036,
+  "type": "Attack",
+  "place": "Gulf of Oman",
+  "vessel": "Tanker",
+  "date": "2026-12-22T06:30:00Z",
+  "created": "2026-12-22T08:58:00Z",
+  "lat": 25.267,
+  "lon": 65.483,
+  "text": "UKMTO has received a report of an incident 7NM southeast of Khor Fakkan, UAE. The CSO of an LNG Tanker has reported that the vessel has been struck by an unknown projectile on the port side resulting in a fire which has since been extinguished. All crew accounted for. Complete damage assessment and environmental impact are unknown at the time of report.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261222-ukmto_warning-261-26.pdf?rev=d96519a898974333b4d1cc6831828d77",
+  "firstSeen": "2026-12-22T09:00:17Z"
  }
 ]
