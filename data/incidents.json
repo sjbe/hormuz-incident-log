@@ -3739,6 +3739,20 @@
   "firstSeen": "2026-12-20T13:45:15Z"
  },
  {
+  "id": "f77ff9b5-5867-4314-8ab5-6da580f78124",
+  "n": 260,
+  "type": "Attack",
+  "place": "Southern Red Sea",
+  "vessel": "Tanker",
+  "date": "2026-12-20T20:45:00Z",
+  "created": "2026-12-22T07:51:43Z",
+  "lat": 17.3,
+  "lon": 42.133,
+  "text": "UKMTO has received a time-late report of an incident 35NM northwest of Jizan, Saudi Arabia. A Master of a tanker has reported being struck by an unknown projectile while alongside Jizan oil terminal. Complete damage assessment and environmental impact are unknown at time of report.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261222-ukmto_warning_260-26.pdf?rev=982ad406328b43ec9990b1df35eb197d",
+  "firstSeen": "2026-12-22T07:55:16Z"
+ },
+ {
   "id": "eee6ec6d-acad-4971-ba3d-23d13f03ef6d",
   "n": 256,
   "type": "Attack",
