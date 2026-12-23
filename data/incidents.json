@@ -3866,5 +3866,19 @@
   "text": "UKMTO has received a report of a maritime security incident involving a Bulk Carrier and military forces. There are no reported casualties. Damage assessment and environmental impact are unknown at time of report.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261222-ukmto_advisory_263-26.pdf?rev=0fc98fa4e44644fa9974768313ecae1c",
   "firstSeen": "2026-12-22T21:25:18Z"
+ },
+ {
+  "id": "4c2446db-a24f-4a19-b632-f142d30e3ae3",
+  "n": 265,
+  "type": "Attack",
+  "place": "Southern Arabian Gulf",
+  "vessel": "Tanker",
+  "date": "2026-12-23T12:05:00Z",
+  "created": "2026-12-23T12:09:58Z",
+  "lat": 26.16,
+  "lon": 55.311,
+  "text": "UKMTO has received a time-late report of an incident in the Arabian Gulf. The Master of an LNG Tanker has reported being struck by unknown projectile. All crew are safe and accounted for and damage assessment is ongoing. There is no report of environmental impact at this time.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261222-ukmto_warning_265-26.pdf?rev=e8d5e4ca9d7e4086b26ef9f04f413706",
+  "firstSeen": "2026-12-23T12:15:15Z"
  }
 ]
