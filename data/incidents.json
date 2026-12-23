@@ -3880,5 +3880,19 @@
   "text": "UKMTO has received a time-late report of an incident in the Arabian Gulf. The Master of an LNG Tanker has reported being struck by unknown projectile. All crew are safe and accounted for and damage assessment is ongoing. There is no report of environmental impact at this time.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261222-ukmto_warning_265-26.pdf?rev=e8d5e4ca9d7e4086b26ef9f04f413706",
   "firstSeen": "2026-12-23T12:15:15Z"
+ },
+ {
+  "id": "db65c443-a7b6-470d-803b-92359090b22c",
+  "n": 266,
+  "type": "Attack",
+  "place": "Northern Arabian Gulf",
+  "vessel": "Tanker",
+  "date": "2026-12-23T16:22:00Z",
+  "created": "2026-12-23T16:25:14Z",
+  "lat": 29.6,
+  "lon": 48.867,
+  "text": "UKMTO has received a report of an incident south of Basra, Iraq. The CSO reports that the tanker has been struck by an unknown projectile. The crew are safe and accounted for, the vessel suffered minor damage and remains operational and there is no report of environmental impact at this time.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261223-ukmto_warning_266-26.pdf?rev=e72d12b4db4b4cffa1783a97c7f6052c",
+  "firstSeen": "2026-12-23T16:30:17Z"
  }
 ]
