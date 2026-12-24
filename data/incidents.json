@@ -3936,5 +3936,19 @@
   "text": "UPDATE 001: UKMTO has confirmed with the tanker’s CSO that the tanker was not struck. The impact was sustained by a tug attached to the vessel.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261224-ukmto_warning_267-26-update_001.pdf?rev=6c3b07f47f6a4a8fac7c40c42db711a5",
   "firstSeen": "2026-12-24T10:00:20Z"
+ },
+ {
+  "id": "196978a0-18e1-4505-b734-d237d7ac3cb2",
+  "n": 269,
+  "type": "Attack",
+  "place": "Strait of Hormuz",
+  "vessel": "Cargo",
+  "date": "2026-12-24T17:35:00Z",
+  "created": "2026-12-24T17:37:29Z",
+  "lat": 26.4,
+  "lon": 56.533,
+  "text": "UKMTO has received a report of an incident 19NM northeast of Khasab, Oman. The Master reported the tanker has experienced a maritime security incident whilst completing an outbound transit of the Strait of Hormuz. The crew are safe and accounted for and there is no report of environmental impact at this time. Vessels are advised to transit with caution and report any suspicious activity to UKMTO, whilst authorities investigate.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261224-ukmto_warning_269-26.pdf?rev=92ad152841d44dc69b4bdd2c94f5dd2a",
+  "firstSeen": "2026-12-24T17:40:18Z"
  }
 ]
