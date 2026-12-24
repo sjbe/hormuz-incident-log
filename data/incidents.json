@@ -3894,5 +3894,19 @@
   "text": "UKMTO has received a report of an incident south of Basra, Iraq. The CSO reports that the tanker has been struck by an unknown projectile. The crew are safe and accounted for, the vessel suffered minor damage and remains operational and there is no report of environmental impact at this time.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261223-ukmto_warning_266-26.pdf?rev=e72d12b4db4b4cffa1783a97c7f6052c",
   "firstSeen": "2026-12-23T16:30:17Z"
+ },
+ {
+  "id": "ed9a2ecd-f346-4a54-a27f-215b9c0f043a",
+  "n": 267,
+  "type": "Attack",
+  "place": "Gulf of Oman",
+  "vessel": "Tanker",
+  "date": "2026-12-24T08:00:00Z",
+  "created": "2026-12-24T08:02:36Z",
+  "lat": 24.767,
+  "lon": 56.5,
+  "text": "UKMTO has received a report of an incident in the vicinity of Shinas, Oman. The CSO has reported the tanker has been struck by an unknown projectile whilst at anchor. All crew are safe and accounted for. There is no report of environmental impact.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261224-ukmto_warning_267-26.pdf?rev=507bd82314e340088e689b501636b179",
+  "firstSeen": "2026-12-24T08:05:14Z"
  }
 ]
