@@ -3922,5 +3922,19 @@
   "text": "UKMTO has received a report of an incident 22NM north of Sohar, Oman. Local authorities have reported a tanker has been struck by an unknown projectile whilst at anchor, resulting in multiple casualties. There is no report of environmental impact.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261224-ukmto_warning_268-26.pdf?rev=114e111d28004b86b2c7418dc00a7b02",
   "firstSeen": "2026-12-24T09:00:21Z"
+ },
+ {
+  "id": "9ab667fe-666c-46f7-9c98-b8874197cabd",
+  "n": 267,
+  "type": "Attack",
+  "place": "Gulf of Oman",
+  "vessel": "Tug",
+  "date": "2026-12-24T09:52:00Z",
+  "created": "2026-12-24T09:56:38Z",
+  "lat": 24.767,
+  "lon": 56.5,
+  "text": "UPDATE 001: UKMTO has confirmed with the tanker’s CSO that the tanker was not struck. The impact was sustained by a tug attached to the vessel.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261224-ukmto_warning_267-26-update_001.pdf?rev=6c3b07f47f6a4a8fac7c40c42db711a5",
+  "firstSeen": "2026-12-24T10:00:20Z"
  }
 ]
