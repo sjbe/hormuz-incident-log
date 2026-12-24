@@ -3908,5 +3908,19 @@
   "text": "UKMTO has received a report of an incident in the vicinity of Shinas, Oman. The CSO has reported the tanker has been struck by an unknown projectile whilst at anchor. All crew are safe and accounted for. There is no report of environmental impact.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261224-ukmto_warning_267-26.pdf?rev=507bd82314e340088e689b501636b179",
   "firstSeen": "2026-12-24T08:05:14Z"
+ },
+ {
+  "id": "6817a270-40e9-4d0e-b3a0-6fc66ebac3e8",
+  "n": 268,
+  "type": "Attack",
+  "place": "Gulf of Oman",
+  "vessel": "Tanker",
+  "date": "2026-12-24T08:53:00Z",
+  "created": "2026-12-24T08:57:20Z",
+  "lat": 24.967,
+  "lon": 56.533,
+  "text": "UKMTO has received a report of an incident 22NM north of Sohar, Oman. Local authorities have reported a tanker has been struck by an unknown projectile whilst at anchor, resulting in multiple casualties. There is no report of environmental impact.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261224-ukmto_warning_268-26.pdf?rev=114e111d28004b86b2c7418dc00a7b02",
+  "firstSeen": "2026-12-24T09:00:21Z"
  }
 ]
