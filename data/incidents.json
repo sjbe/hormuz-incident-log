@@ -3950,5 +3950,19 @@
   "text": "UKMTO has received a report of an incident 19NM northeast of Khasab, Oman. The Master reported the tanker has experienced a maritime security incident whilst completing an outbound transit of the Strait of Hormuz. The crew are safe and accounted for and there is no report of environmental impact at this time. Vessels are advised to transit with caution and report any suspicious activity to UKMTO, whilst authorities investigate.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261224-ukmto_warning_269-26.pdf?rev=92ad152841d44dc69b4bdd2c94f5dd2a",
   "firstSeen": "2026-12-24T17:40:18Z"
+ },
+ {
+  "id": "6d457f0b-fc9c-42bd-a350-aaab1592e709",
+  "n": 28082036,
+  "type": "Attack",
+  "place": "Northern Arabian Gulf",
+  "vessel": "Tanker",
+  "date": "2026-12-25T14:58:00Z",
+  "created": "2026-12-25T15:02:24Z",
+  "lat": 27.437,
+  "lon": 50.755,
+  "text": "UKMTO WARNING 270-26 - ATTACK UKMTO has received a report of an incident 66NM northeast of Al Jubail, Saudi Arabia A third party reported a tanker had been struck by an unknown projectile causing a fire which has been extinguished and all crew are safe. No environmental impact has been reported.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261225-ukmto_warning_270_26.pdf?rev=56a8685a8e0d4a2591d908f74bd964ea",
+  "firstSeen": "2026-12-25T15:05:18Z"
  }
 ]
