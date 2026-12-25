@@ -3953,7 +3953,7 @@
  },
  {
   "id": "6d457f0b-fc9c-42bd-a350-aaab1592e709",
-  "n": 28082036,
+  "n": 270,
   "type": "Attack",
   "place": "Northern Arabian Gulf",
   "vessel": "Tanker",
@@ -3963,6 +3963,7 @@
   "lon": 50.755,
   "text": "UKMTO WARNING 270-26 - ATTACK UKMTO has received a report of an incident 66NM northeast of Al Jubail, Saudi Arabia A third party reported a tanker had been struck by an unknown projectile causing a fire which has been extinguished and all crew are safe. No environmental impact has been reported.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261225-ukmto_warning_270_26.pdf?rev=56a8685a8e0d4a2591d908f74bd964ea",
-  "firstSeen": "2026-12-25T15:05:18Z"
+  "firstSeen": "2026-12-25T15:05:18Z",
+  "lastUpdated": "2026-12-25T15:10:15Z"
  }
 ]
