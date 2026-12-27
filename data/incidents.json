@@ -3995,5 +3995,19 @@
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261227-ukmto_warning_272-26.pdf?rev=ea16887981e74005969d0c0de77c7991",
   "firstSeen": "2026-12-27T08:05:17Z",
   "lastUpdated": "2026-12-27T08:10:16Z"
+ },
+ {
+  "id": "db8bfd33-0ac8-49c9-aa79-8c712a743596",
+  "n": 273,
+  "type": "Attack",
+  "place": "Strait of Hormuz",
+  "vessel": "Tanker",
+  "date": "2026-12-27T21:22:00Z",
+  "created": "2026-12-27T21:25:04Z",
+  "lat": 26.417,
+  "lon": 56.483,
+  "text": "UKMTO has received a report of an incident 18NM northeast of Khasab, Oman. The Master has reported the tanker was struck by an unknown projectile whilst transiting the Strait of Hormuz inbound. All crew are safe and accounted for. No environmental impact has been reported.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261227-ukmto_warning_273-26.pdf?rev=158d85e291c647c7bd4182dc493081cb",
+  "firstSeen": "2026-12-27T21:30:29Z"
  }
 ]
