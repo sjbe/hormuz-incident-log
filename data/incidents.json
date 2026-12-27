@@ -3968,7 +3968,7 @@
  },
  {
   "id": "7e98ef35-acb3-4715-ae8b-86d542b52e73",
-  "n": 28082036,
+  "n": 271,
   "type": "Attack",
   "place": "Central Arabian Gulf",
   "vessel": "Cargo",
@@ -3978,6 +3978,7 @@
   "lon": 50.783,
   "text": "UKMTO has received a report of an incident 69NM northeast of Jubail, Saudi Arabia. The Master of the Tanker reported that the vessel has been struck by an unknown projectile in the engine room causing a fire on the upper deck. The crew are safe and accounted for and there is no report of environmental impact at this time.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261227-ukmto_warning_271-26.pdf?rev=e8ead6ae8ebd415f97d4d57612ca4173",
-  "firstSeen": "2026-12-27T07:35:17Z"
+  "firstSeen": "2026-12-27T07:35:17Z",
+  "lastUpdated": "2026-12-27T07:40:32Z"
  }
 ]
