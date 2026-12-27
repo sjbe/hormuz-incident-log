@@ -3980,5 +3980,19 @@
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261227-ukmto_warning_271-26.pdf?rev=e8ead6ae8ebd415f97d4d57612ca4173",
   "firstSeen": "2026-12-27T07:35:17Z",
   "lastUpdated": "2026-12-27T07:40:32Z"
+ },
+ {
+  "id": "174a65d5-7e11-4e9a-b70a-6ab2e6d81ca5",
+  "n": 28082036,
+  "type": "Attack",
+  "place": "Strait of Hormuz",
+  "vessel": "Tanker",
+  "date": "2026-12-27T08:02:00Z",
+  "created": "2026-12-27T08:03:59Z",
+  "lat": 26.383,
+  "lon": 56.45,
+  "text": "UKMTO has received a time late report of an incident in the Strait of Hormuz. The Master of the Tanker has reported being struck by an unknown projectile whilst conducting an inbound transit of the Strait of Hormuz. The crew are safe and the vessel was able to continue its voyage. There is no report of environmental impact.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261227-ukmto_warning_272-26.pdf?rev=ea16887981e74005969d0c0de77c7991",
+  "firstSeen": "2026-12-27T08:05:17Z"
  }
 ]
