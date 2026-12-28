@@ -4038,5 +4038,19 @@
   "text": "UKMTO has received a time-late report of an incident 9NM east of Kumzar, Oman. A Tanker completing an outbound transit of the Strait of Hormuz has been struck on the starboard side of the Bridge by an unknown projectile. One crew-member is reported to have been injured. No environmental impact has been reported. The vessel was able to continue under its own power.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261228-ukmto_warning_275-26.pdf?rev=115937ea319b4a4b8849b3c7bb09a8c8",
   "firstSeen": "2026-12-28T16:50:15Z"
+ },
+ {
+  "id": "a0f6ff1e-df22-45fb-9abb-7b0a8fab5f91",
+  "n": 276,
+  "type": "Attack",
+  "place": "Strait of Hormuz",
+  "vessel": "Tanker",
+  "date": "2026-12-28T21:37:00Z",
+  "created": "2026-12-28T21:43:01Z",
+  "lat": 26.317,
+  "lon": 56.25,
+  "text": "UKMTO WARNING 276-26 - ATTACK UKMTO has received a report of an incident 7NM north of Khasab, Oman. A verified source reports a Tanker within the Strait of Hormuz has been struck by an unknown projectile, whilst conducting an outbound transit. The crew are reported as safe and there is no reported environmental impact.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261228-ukmto_warning_276_26.pdf?rev=b8fc4ce13bcc44bebef4dbe0724d0a00",
+  "firstSeen": "2026-12-28T21:45:14Z"
  }
 ]
