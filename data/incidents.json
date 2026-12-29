@@ -4040,6 +4040,20 @@
   "firstSeen": "2026-12-28T16:50:15Z"
  },
  {
+  "id": "a501e298-33e4-483b-870f-a0b8fc8f4503",
+  "n": 278,
+  "type": "Attack",
+  "place": "Strait of Hormuz",
+  "vessel": "Tanker",
+  "date": "2026-12-28T18:32:00Z",
+  "created": "2026-12-29T12:54:56Z",
+  "lat": 26.4,
+  "lon": 56.4,
+  "text": "UKMTO has received a time-late report of an incident in the Strait of Hormuz. A Tanker, which was completing an outbound transit, has reported being struck on the port side by an unknown projectile, this caused a fire onboard the vessel which has since been extinguished. No casualties or environmental impact have been reported. Vessels are advised to transit with caution and report any suspicious activity to UKMTO, whilst authorities investigate.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261229-ukmto_warning_278-26.pdf?rev=ab9e6fa541ec49f5b23a0f47edade444",
+  "firstSeen": "2026-12-29T13:00:16Z"
+ },
+ {
   "id": "a0f6ff1e-df22-45fb-9abb-7b0a8fab5f91",
   "n": 276,
   "type": "Attack",
