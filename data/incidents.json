@@ -4052,5 +4052,19 @@
   "text": "UKMTO WARNING 276-26 - ATTACK UKMTO has received a report of an incident 7NM north of Khasab, Oman. A verified source reports a Tanker within the Strait of Hormuz has been struck by an unknown projectile, whilst conducting an outbound transit. The crew are reported as safe and there is no reported environmental impact.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261228-ukmto_warning_276_26.pdf?rev=b8fc4ce13bcc44bebef4dbe0724d0a00",
   "firstSeen": "2026-12-28T21:45:14Z"
+ },
+ {
+  "id": "9ba189c0-a9da-4be2-84b8-1562d21563a1",
+  "n": 277,
+  "type": "Attack",
+  "place": "Northern Arabian Gulf",
+  "vessel": "Tanker",
+  "date": "2026-12-29T10:55:00Z",
+  "created": "2026-12-29T11:44:23Z",
+  "lat": 29.352,
+  "lon": 48.904,
+  "text": "UKMTO has received a report of an incident 42NM south of Al Faw, Iraq. A Tanker has reported an unknown projectile exploding in close proximity to the starboard side of the vessel. No damage, casualties or environmental impact has been reported.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261229-ukmto_warning_277-26.pdf?rev=02a9c8c8e67442ea883e91abe262f013",
+  "firstSeen": "2026-12-29T11:50:16Z"
  }
 ]
