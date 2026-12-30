@@ -4094,5 +4094,19 @@
   "text": "UKMTO WARNING 279-26 - ATTACK UKMTO has received a report of an incident within the Strait of Hormuz. A verified source reports a Tanker has been struck by an unknown projectile while conducting an inbound transit. The crew are reported as safe and there is no reported environmental impact.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261229-ukmto_warning_279_26.pdf?rev=0a2db7c551c94303a03f6ac5969332c6",
   "firstSeen": "2026-12-29T22:09:39Z"
+ },
+ {
+  "id": "da30f879-b416-421c-9d91-7b6b1043a2f4",
+  "n": 280,
+  "type": "Attack",
+  "place": "Southern Red Sea",
+  "vessel": "Tanker",
+  "date": "2026-12-30T03:25:00Z",
+  "created": "2026-12-30T03:32:29Z",
+  "lat": 17.267,
+  "lon": 42.333,
+  "text": "UKMTO has received a report of an incident in the Jizan refinery, Saudi Arabia. A verified source reports a Tanker has been struck by an unknown projectile. The crew are reported as safe and no environmental impact has been identified.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261230-ukmto_warning_280_26.pdf?rev=113a79557d40429bab2ea0499e90c432",
+  "firstSeen": "2026-12-30T03:35:19Z"
  }
 ]
