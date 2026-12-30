@@ -4082,6 +4082,20 @@
   "firstSeen": "2026-12-29T11:50:16Z"
  },
  {
+  "id": "65f68c87-7a3a-447f-9b5f-5920a67f0982",
+  "n": 282,
+  "type": "Hijack",
+  "place": "Somali Basin",
+  "vessel": "Dhow",
+  "date": "2026-12-29T11:00:00Z",
+  "created": "2026-12-30T10:32:14Z",
+  "lat": 8.55,
+  "lon": 50.4,
+  "text": "UKMTO has received a time-late report from a third-party that a fishing dhow has been boarded and seized off the coast of Durdura, Somalia by 8 unauthorized armed persons, believed to be pirates. This activity may indicate the possibility of wider PAG (Pirate Action Group) in the area.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261230-ukmto_warning_282-26.pdf?rev=0eb79a2558214c93b5cf21c33981e026",
+  "firstSeen": "2026-12-30T10:35:16Z"
+ },
+ {
   "id": "da37d29a-5102-4d2f-90c9-6d8bee2d2ba5",
   "n": 279,
   "type": "Attack",
