@@ -4122,5 +4122,19 @@
   "text": "UKMTO has received a report of an incident 5NM east of Fujairah, Oman. A third-party source has reported a vehicle carrier being hit by an unknown projectile causing a fire onboard.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261230-ukmto_warning_281_26.pdf?rev=b54c1dac23644a4ea8ff4bc84144c535",
   "firstSeen": "2026-12-30T08:35:14Z"
+ },
+ {
+  "id": "925fe33c-41ff-46c9-b8c1-16503faf7006",
+  "n": 281,
+  "type": "Attack",
+  "place": "Gulf of Oman",
+  "vessel": "Cargo",
+  "date": "2026-12-30T07:00:00Z",
+  "created": "2026-12-30T09:00:18Z",
+  "lat": 25.183,
+  "lon": 56.45,
+  "text": "UKMTO has received a report of an incident 5NM east of Fujairah, UAE. A third-party source has reported a vehicle carrier being hit by an unknown projectile causing a fire onboard.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261230-ukmto_warning_281_26-1.pdf?rev=17d3716e12e945ab91d51e48628c9abf",
+  "firstSeen": "2026-12-30T09:05:15Z"
  }
 ]
