@@ -4150,5 +4150,19 @@
   "text": "UKMTO has received a report of an incident 5NM east of Fujairah, UAE. A third-party source has reported a vehicle carrier being hit by an unknown projectile causing a fire onboard.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261230-ukmto_warning_281_26-1.pdf?rev=17d3716e12e945ab91d51e48628c9abf",
   "firstSeen": "2026-12-30T09:05:15Z"
+ },
+ {
+  "id": "74e3b9d5-6503-4b1d-9f9c-646f3d324fd3",
+  "n": 282,
+  "type": "Hijack",
+  "place": "Persian Gulf",
+  "vessel": "Dhow",
+  "date": "2026-12-31T15:45:00Z",
+  "created": "2026-12-31T16:21:12Z",
+  "lat": 8.55,
+  "lon": 50.4,
+  "text": "UKMTO has received a time-late report from a third-party that a fishing dhow has been boarded and seized off the coast of Durdura, Somalia by 8 unauthorized armed persons, believed to be pirates. This activity may indicate the possibility of wider PAG (Pirate Action Group) in the area. UPDATE 001: UKMTO has received confirmation from a verified source confirming that the fishing dhow has been released.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261230-ukmto_warning_282-26-update-001.pdf?rev=757bf455ac2145138dc986be0aac31de",
+  "firstSeen": "2026-12-31T16:25:10Z"
  }
 ]
