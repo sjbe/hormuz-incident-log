@@ -4164,5 +4164,19 @@
   "text": "UKMTO has received a time-late report from a third-party that a fishing dhow has been boarded and seized off the coast of Durdura, Somalia by 8 unauthorized armed persons, believed to be pirates. This activity may indicate the possibility of wider PAG (Pirate Action Group) in the area. UPDATE 001: UKMTO has received confirmation from a verified source confirming that the fishing dhow has been released.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261230-ukmto_warning_282-26-update-001.pdf?rev=757bf455ac2145138dc986be0aac31de",
   "firstSeen": "2026-12-31T16:25:10Z"
+ },
+ {
+  "id": "b7882bde-0c42-4301-89b7-e451e0444d7d",
+  "n": 283,
+  "type": "Attack",
+  "place": "Gulf of Oman",
+  "vessel": "Tanker",
+  "date": "2026-12-31T22:56:00Z",
+  "created": "2027-01-01T00:07:13Z",
+  "lat": 24.5,
+  "lon": 56.733,
+  "text": "UKMTO has received a report of an incident 9NM north of Sohar, Oman. A Tanker has reported an explosion from an unknown projectile on the port side of the vessel. Damage and environmental impact are unknown at this time. No casualties are reported.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261231-ukmto_warning_283-26.pdf?rev=b6cc17d9e46d4355bf08e4604a464736",
+  "firstSeen": "2027-01-01T00:10:11Z"
  }
 ]
