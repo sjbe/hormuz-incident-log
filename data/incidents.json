@@ -4178,5 +4178,19 @@
   "text": "UKMTO has received a report of an incident 9NM north of Sohar, Oman. A Tanker has reported an explosion from an unknown projectile on the port side of the vessel. Damage and environmental impact are unknown at this time. No casualties are reported.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20261231-ukmto_warning_283-26.pdf?rev=b6cc17d9e46d4355bf08e4604a464736",
   "firstSeen": "2027-01-01T00:10:11Z"
+ },
+ {
+  "id": "92689a29-f379-4da5-9095-285a7d1f984a",
+  "n": 1,
+  "type": "Suspicious Activity",
+  "place": "Gulf of Oman",
+  "vessel": "Tanker",
+  "date": "2027-01-01T16:00:00Z",
+  "created": "2027-01-01T18:32:14Z",
+  "lat": 25.55,
+  "lon": 56.7,
+  "text": "UKMTO has received a third-party report of an incident 10NM north of Sohar, OMAN. It has been reported that an unidentified projectile landed in the sea in close proximity to a Tanker. All crew are reported safe and there was no damage to the vessel.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20270101-ukmto_warning_001-27.pdf?rev=983679e4eede4d92a834d6e23e27653c",
+  "firstSeen": "2027-01-01T18:35:18Z"
  }
 ]
