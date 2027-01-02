@@ -4209,6 +4209,20 @@
   "firstSeen": "2027-01-01T18:35:18Z"
  },
  {
+  "id": "ac6f56e1-638a-4b60-a0e6-4cdda05cdfce",
+  "n": 3,
+  "type": "Advisory",
+  "place": "UKMTO VRA",
+  "vessel": "Other",
+  "date": "2027-01-02T11:51:00Z",
+  "created": "2027-01-02T11:53:59Z",
+  "lat": 26.6,
+  "lon": 56.483,
+  "text": "UKMTO is aware of significant military activity in the Strait of Hormuz. Mariners should note the potential for elevated electronic interference, including disruption to AIS and other navigational or communications systems.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20270102-ukmto_advisory_1-003_27-update_001.pdf?rev=7f1fbafecd4947b6b69fc0f4797a1cb8",
+  "firstSeen": "2027-01-02T11:55:11Z"
+ },
+ {
   "id": "b683e241-7df9-48dc-8d10-22d5a88b2b05",
   "n": 28082036,
   "type": "Advisory",
