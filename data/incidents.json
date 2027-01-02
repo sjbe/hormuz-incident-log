@@ -4235,5 +4235,19 @@
   "text": "UKMTO is aware of significant military activity in the Strait of Hormuz. Mariners should note the potential for elevated electronic interference, including disruption to AIS and other navigational or communications systems.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20270102-ukmto_advisory_1-003_27.pdf?rev=71b4e0d574a64f0b9e7d06acbb3c5759",
   "firstSeen": "2027-01-02T01:10:12Z"
+ },
+ {
+  "id": "d313e7f2-f53e-476b-8953-bfa673a253ae",
+  "n": 4,
+  "type": "Attack",
+  "place": "Gulf of Oman",
+  "vessel": "Tanker",
+  "date": "2027-01-02T12:12:00Z",
+  "created": "2027-01-02T12:15:00Z",
+  "lat": 24.083,
+  "lon": 57.9,
+  "text": "UKMTO has received a report of an incident 44NM northwest of Mina Al Fahal, Oman. The Master of a Tanker has reported that the vessel was struck by two unknown projectiles (causing smoke in the accommodation block) whilst transiting the Gulf of Oman. All crew are safe and accounted for. A full damage assessment and environmental impact have not reported at this time.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20270102-ukmto_warning_004_27.pdf?rev=67270469eb2b4f0fb5dadbe642f74c01",
+  "firstSeen": "2027-01-02T12:20:12Z"
  }
 ]
