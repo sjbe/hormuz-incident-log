@@ -4249,5 +4249,19 @@
   "text": "UKMTO has received a report of an incident 44NM northwest of Mina Al Fahal, Oman. The Master of a Tanker has reported that the vessel was struck by two unknown projectiles (causing smoke in the accommodation block) whilst transiting the Gulf of Oman. All crew are safe and accounted for. A full damage assessment and environmental impact have not reported at this time.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20270102-ukmto_warning_004_27.pdf?rev=67270469eb2b4f0fb5dadbe642f74c01",
   "firstSeen": "2027-01-02T12:20:12Z"
+ },
+ {
+  "id": "c8820532-f977-4abb-b362-8fd8caf66f23",
+  "n": 5,
+  "type": "Attack",
+  "place": "Southern Red Sea",
+  "vessel": "Tanker",
+  "date": "2027-01-02T14:28:00Z",
+  "created": "2027-01-02T14:33:02Z",
+  "lat": 16.883,
+  "lon": 42.533,
+  "text": "UKMTO has received a report of an incident in the vicinity of Jizan, Saudi Arabia. The Master has reported the Tanker was struck by an unknown projectile causing a fire which has since been extinguished. The crew are safe and accounted for and no environmental impact has been reported.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20270102-ukmto_warning_005_27.pdf?rev=7823e4ab9053439b8819a2a059f30899",
+  "firstSeen": "2027-01-02T14:35:12Z"
  }
 ]
