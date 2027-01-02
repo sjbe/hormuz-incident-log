@@ -4263,5 +4263,19 @@
   "text": "UKMTO has received a report of an incident in the vicinity of Jizan, Saudi Arabia. The Master has reported the Tanker was struck by an unknown projectile causing a fire which has since been extinguished. The crew are safe and accounted for and no environmental impact has been reported.",
   "pdf": "https://www.ukmto.org/-/media/ukmto/products/20270102-ukmto_warning_005_27.pdf?rev=7823e4ab9053439b8819a2a059f30899",
   "firstSeen": "2027-01-02T14:35:12Z"
+ },
+ {
+  "id": "e5c477b7-1ec7-4833-9345-b936bca8417b",
+  "n": 6,
+  "type": "Attack",
+  "place": "Gulf of Oman",
+  "vessel": "Tanker",
+  "date": "2027-01-02T16:07:00Z",
+  "created": "2027-01-02T16:12:20Z",
+  "lat": 25.183,
+  "lon": 56.383,
+  "text": "UKMTO has received a report of an incident in the vicinity of Fujairah, UAE. The CSO of a Tanker reports the vessel was struck by three unknown projectiles causing a fire, which has been extinguished. The crew are safe and accounted for and the CSO reports there is no environmental impact as a result of the incident.",
+  "pdf": "https://www.ukmto.org/-/media/ukmto/products/20270102-ukmto_warning_006_27.pdf?rev=e1bd5fbba51243b8aee0a5e1c479b8c2",
+  "firstSeen": "2027-01-02T16:15:12Z"
  }
 ]
